@@ -1,12 +1,12 @@
 ← [01 Nuevo Concepto](../01-nuevo-concepto/01-nuevo-concepto.md) | →
 
-![02 Editar concepto](sketches/02-editar-concepto-real.png)
+![02 Editar Concepto](sketches/02-editar-concepto-concept.jpg)
 
 ← [01 Nuevo Concepto](../01-nuevo-concepto/01-nuevo-concepto.md) | →
 
 ---
 
-# 02 Editar concepto
+# 02 Editar Concepto
 
 ## Page Metadata
 
@@ -15,12 +15,10 @@
 | Scenario | 02 Autoría de Concepto |
 | Page Number | 02 |
 | Platform | Web |
-| Page Type | Form / edit (página completa) |
-| Viewport | Desktop ≥1280px (responsive a stacked accordions en móvil) |
-| Interaction | Edición con gating por permiso y bloqueo de campos por referencias activas |
+| Page Type | Formulario de edición (MasterCrud, navigationType page) |
+| Viewport | Desktop ≥1280px (responsive: 1 columna en tablet, acordeones en móvil) |
+| Interaction | Editar campos (con bloqueo por referencia), guardar/cancelar; manejo de conflicto de concurrencia |
 | Visibility | Authenticated |
-
-[Source: Épica 1-1 — Historia 1-1.04 (update_global gating), 1-1.05 (change status) · Épica 1-3 (Reference-Safe Editing) — Historias 1-3.01, 1-3.02, 1-3.03 · Épica 1-5 — Historia 1-5.03]
 
 ---
 
@@ -28,27 +26,19 @@
 
 | Property | Value |
 |----------|-------|
-| Purpose | Editar la definición canónica de un concepto existente con gobierno por permiso y seguridad de referencias visible. |
-| User Situation | El Administrador Global de Nómina (`payroll.concepts.update` / `update_global`) modifica un concepto; puede estar referenciado por movimientos de nómina activos. |
-| Success Criteria | Los campos estructurales requieren `update_global` (si no, solo lectura); las ediciones no críticas (p. ej. `name`) guardan sin validación de referencias; si el concepto está referenciado, los campos críticos vigilados se muestran bloqueados con banner explicativo; la concurrencia optimista por `version` (xmin) devuelve 409 si está desactualizado. |
-| Entry Points | Acción "Editar" de una fila en la lista (`/conceptos/$id`). |
-| Exit Points | "Guardar" → vuelve a la lista; "Cancelar" → vuelve a la lista (confirma si está sucio). |
-
-### Success Criteria (de los AC de la historia)
-
-- **AC-E1-1.3 (FR2/FR3):** el administrador edita campos y activa/inactiva el concepto; nunca hay borrado físico.
-- **AC-E1-1.4 (NFR8):** sin `update_global` no puede cambiar campos estructurales; la concurrencia optimista por `version` (xmin) → 409 si es stale.
-- **AC-E1-3.1 / AC-010 (FR17):** una edición no crítica (renombrar) guarda sin ejecutar validación de referencias.
-- **AC-E1-3.2 / AC-011 (FR15):** cambiar un campo crítico en un concepto referenciado se bloquea con un error específico que nombra la referencia activa.
-- **AC-E1-3.3 / AC-012 (FR16):** el bloqueo aplica a los 18 campos vigilados y valida las ~35 entidades de referencia.
+| Purpose | Editar un concepto existente de forma segura frente a referencias activas y bajo la gobernanza de update_global. |
+| User Situation | Andrés (admin global) modifica un concepto; puede estar referenciado por movimientos de nómina activos. |
+| Success Criteria | Ediciones no críticas (p. ej. name) guardan sin validación de referencia (AC-010); si el concepto está referenciado, los campos críticos-vigilados se muestran bloqueados con banner y explicación, y cualquier cambio se rechaza con error de referencia específico (AC-011/AC-012); los campos Standard son read-only sin update_global; un guardado con version/xmin obsoleto devuelve 409. |
+| Entry Points | Clic en una fila de la Lista de Conceptos. |
+| Exit Points | "Guardar cambios" → Lista; "Cancelar" → Lista (confirm si sucio). |
 
 ---
 
 ## Reference Materials
 
-- Screenshot real de la app: `sketches/02-editar-concepto-real.png`
-- App interactiva: `/conceptos/$id` (kit-playground :3010) · App autocontenida: `propuesta-app.html`
-- UX spec §4.2, §4.4 (reference-safety lock); Épicas 1-1, 1-3, 1-5
+- [Source: Épica 1-3 / Historias 1-3.01, 1-3.02, 1-3.03 / FR15, FR16, FR17 / AC-010, AC-011, AC-012; Épica 1-1 / Historia 1-1.04 / FR2, FR4 / AC-016; NFR3 (concurrencia xmin)]
+- Mockup de referencia: `_design-ref/mockup-editor.png`
+- UX spec: `ux-design-specification.md` §4.2, §4.4, §7 (concurrencia)
 
 ---
 
@@ -74,9 +64,9 @@
 |-------|-----------|------|------|--------|
 | `02-editar-concepto-v-space-md` | Vertical | space | md | — |
 
-#### ↕ `editar-concepto-v-space-lg` — Separación del banner de bloqueo por referencia respecto al formulario
+#### ↕ `editar-concepto-v-space-md` — Separación entre el banner de bloqueo por referencia y el formulario
 
-#### ↕ `editar-concepto-v-space-xl` — Frontera entre Datos Generales y Configuración por Modo
+#### ↕ `editar-concepto-v-space-lg` — Separación entre secciones del formulario de edición
 
 ---
 
@@ -95,170 +85,198 @@
 <!-- Objects go here. Use wds-add-object.js to append. -->
 
 
-### Section: Navegación
+### Section: Encabezado
 
-#### Navegador de secciones
+#### Titulo de edicion
 
-**OBJECT ID:** `editar-concepto-navegacion-navegador-de-secciones`
+**OBJECT ID:** `editar-concepto-encabezado-titulo-de-edicion`
 
 | Property | Value |
 |----------|-------|
-| Component | Tabs (kit) |
-| Translation Key | `editar.concepto.navegacion.navegador.de.secciones` |
-| SE | "Datos generales · Configuración por modo · Equivalencias contables" |
-| EN | "General data · Mode configuration · Accounting equivalences" |
-| Behavior | Adapta la sección de modo al mode_code actual del concepto |
+| Component | LayoutContent |
+| Translation Key | `editar.concepto.encabezado.titulo.de.edicion` |
+| SE | "Editar concepto — 0210 Auxilio de transporte" |
+| EN | "Edit concept — 0210 Transport subsidy" |
+| Behavior | Título con {code} — {name} del concepto en edición |
 
 
-### Section: Seguridad de referencias
+#### Boton guardar cambios
+
+**OBJECT ID:** `editar-concepto-encabezado-boton-guardar-cambios`
+
+| Property | Value |
+|----------|-------|
+| Component | Button |
+| Translation Key | `editar.concepto.encabezado.boton.guardar.cambios` |
+| SE | "Guardar cambios" |
+| EN | "Save changes" |
+| Behavior | onClick: enviar update; recalcula is_base_mode_0 (AC-016); gated update/update_global |
+
+
+#### Boton cancelar
+
+**OBJECT ID:** `editar-concepto-encabezado-boton-cancelar`
+
+| Property | Value |
+|----------|-------|
+| Component | Button |
+| Translation Key | `editar.concepto.encabezado.boton.cancelar` |
+| SE | "Cancelar" |
+| EN | "Cancel" |
+| Behavior | onClick: volver a la lista; confirm si sucio |
+
+
+### Section: Aviso de Referencia
 
 #### Banner de bloqueo por referencia
 
-**OBJECT ID:** `editar-concepto-seguridad-de-referencias-banner-de-bloqueo-por-referencia`
+**OBJECT ID:** `editar-concepto-aviso-de-referencia-banner-de-bloqueo-por-referencia`
 
 | Property | Value |
 |----------|-------|
-| Component | ReferenceLockBanner (custom) |
-| Translation Key | `editar.concepto.seguridad.de.referencias.banner.de.bloqueo.por.referencia` |
+| Component | ReferenceLockBanner (Info) |
+| Translation Key | `editar.concepto.aviso.de.referencia.banner.de.bloqueo.por.referencia` |
 | SE | "Este concepto está referenciado en movimientos de nómina activos. Los campos críticos de configuración están bloqueados." |
 | EN | "This concept is referenced by active payroll movements. Critical configuration fields are locked." |
-| Behavior | Visible cuando hay referencias activas; lee lockedFields de la API de referencia |
+| Behavior | Visible si el concepto tiene referencias activas; lee lockedFields del chequeo de referencias (AC-011/AC-012) |
 
 
-### Section: Datos Generales
+### Section: Identificacion
 
-#### Tarjeta Datos Generales
+#### Campo Nombre editable
 
-**OBJECT ID:** `editar-concepto-datos-generales-tarjeta-datos-generales`
-
-| Property | Value |
-|----------|-------|
-| Component | Card (custom) |
-| Translation Key | `editar.concepto.datos.generales.tarjeta.datos.generales` |
-| SE | "Datos generales" |
-| EN | "General data" |
-| Behavior | Campos estructurales de solo lectura sin permiso update_global |
-
-
-#### Input Nombre
-
-**OBJECT ID:** `editar-concepto-datos-generales-input-nombre`
+**OBJECT ID:** `editar-concepto-identificacion-campo-nombre-editable`
 
 | Property | Value |
 |----------|-------|
-| Component | Input (kit) |
-| Translation Key | `editar.concepto.datos.generales.input.nombre` |
+| Component | Input |
+| Translation Key | `editar.concepto.identificacion.campo.nombre.editable` |
 | SE | "Nombre" |
 | EN | "Name" |
-| Behavior | Edición no crítica; guarda sin validación de referencias (AC-010) |
+| Behavior | Edición no crítica; guarda sin validación de referencia (AC-010) |
 
 
-#### Naturaleza
+#### Campo Abreviatura
 
-**OBJECT ID:** `editar-concepto-datos-generales-naturaleza`
-
-| Property | Value |
-|----------|-------|
-| Component | NaturalezaSegmented (custom) |
-| Translation Key | `editar.concepto.datos.generales.naturaleza` |
-| SE | "Devengo / Deducción" |
-| EN | "Earning / Deduction" |
-| Behavior | Campo crítico vigilado; se bloquea si hay referencias activas |
-
-
-#### Select Modo de liquidación
-
-**OBJECT ID:** `editar-concepto-datos-generales-select-modo-de-liquidacion`
+**OBJECT ID:** `editar-concepto-identificacion-campo-abreviatura`
 
 | Property | Value |
 |----------|-------|
-| Component | Select (kit) |
-| Translation Key | `editar.concepto.datos.generales.select.modo.de.liquidacion` |
+| Component | Input |
+| Translation Key | `editar.concepto.identificacion.campo.abreviatura` |
+| SE | "Abreviatura" |
+| EN | "Abbreviation" |
+| Behavior | Edición no crítica |
+
+
+### Section: Clasificacion y Liquidacion
+
+#### Selector de Modo bloqueable
+
+**OBJECT ID:** `editar-concepto-clasificacion-y-liquidacion-selector-de-modo-bloqueable`
+
+| Property | Value |
+|----------|-------|
+| Component | Select |
+| Translation Key | `editar.concepto.clasificacion.y.liquidacion.selector.de.modo.bloqueable` |
 | SE | "Modo de liquidación" |
 | EN | "Settlement mode" |
-| Behavior | Campo crítico vigilado; bloqueado con referencias activas (AC-011/AC-012) |
+| Behavior | Campo crítico; disabled + candado si el concepto está referenciado (AC-011) |
 
 
-#### Switch Estado
+#### Selector de Naturaleza bloqueable
 
-**OBJECT ID:** `editar-concepto-datos-generales-switch-estado`
-
-| Property | Value |
-|----------|-------|
-| Component | Switch (kit) |
-| Translation Key | `editar.concepto.datos.generales.switch.estado` |
-| SE | "Activo / Inactivo" |
-| EN | "Active / Inactive" |
-| Behavior | Cambia el estado base global (change_status) |
-
-
-### Section: Configuración por Modo
-
-#### Sección dinámica por modo
-
-**OBJECT ID:** `editar-concepto-configuracion-por-modo-seccion-dinamica-por-modo`
+**OBJECT ID:** `editar-concepto-clasificacion-y-liquidacion-selector-de-naturaleza-bloqueable`
 
 | Property | Value |
 |----------|-------|
-| Component | DynamicModeSection (custom) |
-| Translation Key | `editar.concepto.configuracion.por.modo.seccion.dinamica.por.modo` |
-| SE | "Campos del modo del concepto" |
-| EN | "Fields for the concept mode" |
-| Behavior | Campos vigilados renderizados disabled con lock y tooltip; is_base_mode_0 nunca se renderiza |
+| Component | NaturalezaSelectBar (ButtonGroup) |
+| Translation Key | `editar.concepto.clasificacion.y.liquidacion.selector.de.naturaleza.bloqueable` |
+| SE | "Devengo / Deducción" |
+| EN | "Earning / Deduction" |
+| Behavior | Campo crítico; bloqueado si referenciado |
 
 
-#### Campo lookup FK
+#### Configuracion por modo
 
-**OBJECT ID:** `editar-concepto-configuracion-por-modo-campo-lookup-fk`
-
-| Property | Value |
-|----------|-------|
-| Component | LookupField (kit) |
-| Translation Key | `editar.concepto.configuracion.por.modo.campo.lookup.fk` |
-| SE | "Agrupación / concepto relacionado" |
-| EN | "Grouping / related concept" |
-| Behavior | type: lookup vía endpoint Search auto-expuesto |
-
-
-### Section: Resumen
-
-#### Rail Resumen del concepto
-
-**OBJECT ID:** `editar-concepto-resumen-rail-resumen-del-concepto`
+**OBJECT ID:** `editar-concepto-clasificacion-y-liquidacion-configuracion-por-modo`
 
 | Property | Value |
 |----------|-------|
-| Component | Card (custom) |
-| Translation Key | `editar.concepto.resumen.rail.resumen.del.concepto` |
-| SE | "Resumen del concepto" |
-| EN | "Concept summary" |
-| Behavior | Resumen en vivo del concepto en edición |
+| Component | DynamicModeConfigSection |
+| Translation Key | `editar.concepto.clasificacion.y.liquidacion.configuracion.por.modo` |
+| SE | "Configuración por modo" |
+| EN | "Mode configuration" |
+| Behavior | Se adapta al mode_code actual; campos crítico-vigilados con candado si hay referencia |
 
 
-#### Botón Guardar
+#### Campo bloqueado con candado
 
-**OBJECT ID:** `editar-concepto-resumen-boton-guardar`
-
-| Property | Value |
-|----------|-------|
-| Component | Button (kit) |
-| Translation Key | `editar.concepto.resumen.boton.guardar` |
-| SE | "Guardar" |
-| EN | "Save" |
-| Behavior | Submit; concurrencia optimista por version (xmin) → 409 si stale |
-
-
-#### Botón Cancelar
-
-**OBJECT ID:** `editar-concepto-resumen-boton-cancelar`
+**OBJECT ID:** `editar-concepto-clasificacion-y-liquidacion-campo-bloqueado-con-candado`
 
 | Property | Value |
 |----------|-------|
-| Component | Button (kit) |
-| Translation Key | `editar.concepto.resumen.boton.cancelar` |
-| SE | "Cancelar" |
-| EN | "Cancel" |
-| Behavior | Vuelve a la lista; confirma si está sucio |
+| Component | Info |
+| Translation Key | `editar.concepto.clasificacion.y.liquidacion.campo.bloqueado.con.candado` |
+| SE | "Campo bloqueado por referencia activa" |
+| EN | "Field locked by active reference" |
+| Behavior | Icono de candado + tooltip aria-describedby explicando la restricción |
+
+
+### Section: Permisos
+
+#### Aviso sin permiso update global
+
+**OBJECT ID:** `editar-concepto-permisos-aviso-sin-permiso-update-global`
+
+| Property | Value |
+|----------|-------|
+| Component | Info |
+| Translation Key | `editar.concepto.permisos.aviso.sin.permiso.update.global` |
+| SE | "No tienes permiso para editar los campos estructurales (update_global)." |
+| EN | "You lack permission to edit structural fields (update_global)." |
+| Behavior | Campos Standard read-only si falta payroll.concepts.update_global (FR2) |
+
+
+### Section: Retroalimentacion
+
+#### Toast de error por referencia
+
+**OBJECT ID:** `editar-concepto-retroalimentacion-toast-de-error-por-referencia`
+
+| Property | Value |
+|----------|-------|
+| Component | Toast |
+| Translation Key | `editar.concepto.retroalimentacion.toast.de.error.por.referencia` |
+| SE | "No se puede cambiar: el concepto está referenciado en ParametrosNomina." |
+| EN | "Cannot change: concept referenced in ParametrosNomina." |
+| Behavior | Server 409/422 con referencia específica (AC-011) |
+
+
+#### Mensaje de conflicto de concurrencia
+
+**OBJECT ID:** `editar-concepto-retroalimentacion-mensaje-de-conflicto-de-concurrencia`
+
+| Property | Value |
+|----------|-------|
+| Component | Info |
+| Translation Key | `editar.concepto.retroalimentacion.mensaje.de.conflicto.de.concurrencia` |
+| SE | "El registro fue modificado por otro usuario. Recarga e intenta de nuevo." |
+| EN | "The record was modified by another user. Reload and try again." |
+| Behavior | version/xmin obsoleto → 409 Conflict |
+
+
+#### Toast de exito
+
+**OBJECT ID:** `editar-concepto-retroalimentacion-toast-de-exito`
+
+| Property | Value |
+|----------|-------|
+| Component | Toast |
+| Translation Key | `editar.concepto.retroalimentacion.toast.de.exito` |
+| SE | "Datos guardados correctamente" |
+| EN | "Data saved successfully" |
+| Behavior | Al guardar con éxito |
 
 ---
 
@@ -266,17 +284,13 @@
 
 | State | When | Appearance | Actions |
 |-------|------|------------|---------|
-| Editable | Concepto sin referencias activas y con `update_global` | Todos los campos habilitados | Editar, guardar |
-| Solo lectura | Usuario sin `update_global` | Campos estructurales read-only | Editar solo no estructurales |
-| Bloqueo por referencia | Concepto referenciado en movimientos activos | Banner Info + campos críticos disabled con lock y tooltip | Editar solo campos no críticos |
-| Conflicto de concurrencia | Guardado con `version` desactualizado | toast.error "El registro fue modificado por otro usuario. Recarga e intenta de nuevo." | Recargar |
+| Default | On load | — | — |
 
 ---
 
 ## Open Questions
 
-- ¿El backend expone `lockedFields` antes/al cargar el formulario (bloqueo preventivo) o solo al guardar (bloqueo reactivo)?
-- ¿El banner de bloqueo lista todas las referencias activas o solo la primera que detiene el cambio?
+- —
 
 ---
 

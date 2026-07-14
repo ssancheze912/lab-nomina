@@ -1,2 +1,15 @@
 @import "tailwindcss";
+@import "siesa-ui-kit/styles.css";
 @import "./styles/tokens.css";
+
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

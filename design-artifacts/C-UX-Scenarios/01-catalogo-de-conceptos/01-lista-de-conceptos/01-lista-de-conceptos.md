@@ -1,12 +1,12 @@
 ← | →
 
-![01 Lista de conceptos](sketches/01-lista-de-conceptos-real.png)
+![01 Lista de Conceptos](sketches/01-lista-de-conceptos-concept.jpg)
 
 ← | →
 
 ---
 
-# 01 Lista de conceptos
+# 01 Lista de Conceptos
 
 ## Page Metadata
 
@@ -15,12 +15,10 @@
 | Scenario | 01 Catálogo de Conceptos |
 | Page Number | 01 |
 | Platform | Web |
-| Page Type | List / index (MasterCrud) |
+| Page Type | Lista / Maestro (MasterCrud) |
 | Viewport | Desktop ≥1280px (responsive a tablet/móvil) |
-| Interaction | Búsqueda, filtros, paginación, navegación por fila |
+| Interaction | Buscar, filtrar, ordenar y navegar a crear/editar |
 | Visibility | Authenticated |
-
-[Source: Épica 1-5 (Dynamic Form, List & Lookups) — Historias 1-5.01, 1-5.02 · Épica 1-4 (Per-Company IsActive Overrides) — Historia 1-4.04]
 
 ---
 
@@ -28,25 +26,19 @@
 
 | Property | Value |
 |----------|-------|
-| Purpose | Navegar el catálogo global de conceptos de nómina con búsqueda, filtros y estado resuelto por compañía. |
-| User Situation | Un usuario autenticado (Administrador Global o usuario con contexto de compañía) necesita encontrar un concepto o ver el estado del catálogo. |
-| Success Criteria | La lista muestra Código, Nombre, Naturaleza, Modo, Abreviatura y Estado ordenados por `code` ascendente; el usuario puede buscar por código/nombre/abreviatura y filtrar por naturaleza, modo y estado; las filas cuyo estado proviene de un override de compañía muestran el indicador "Override de empresa"; las heredadas del base global no muestran indicador. |
-| Entry Points | Rail de navegación → módulo "Nómina" → "Maestro de Conceptos" (`/conceptos`). |
-| Exit Points | "Crear concepto" → `/conceptos/nuevo`; acción "Editar" de fila → `/conceptos/$id`. |
-
-### Success Criteria (de los AC de la historia)
-
-- **AC-E1-5.1 / FR21:** la lista muestra las seis columnas (Código, Nombre, Naturaleza, Modo, Abreviatura, Estado) ordenadas por `code` ascendente, con indicador de override de empresa.
-- **FR23:** búsqueda de texto libre por `code`/`name`/`abbreviation` y filtros por `nature_type`, `mode_code`, `is_active`, con estado en URL params.
-- **AC-E1-4.4 / AC-015:** el estado de cada concepto se resuelve por compañía (override si existe, si no el base global); las filas con override son distinguibles de las heredadas.
+| Purpose | Explorar y buscar el catálogo global de conceptos de nómina con el estado resuelto por compañía. |
+| User Situation | Andrés (admin global) o Camila (contexto de compañía) necesita ubicar/revisar conceptos antes de crear, editar o activar. |
+| Success Criteria | La lista muestra Código, Nombre, Naturaleza, Modo de liquidación, Abreviatura y Estado (con indicador de override), ordenada por código asc; permite buscar por código/nombre/abreviatura y filtrar por naturaleza/modo/estado; el estado se resuelve override-luego-base para la compañía activa. |
+| Entry Points | NavigationRail → módulo Nómina → "Maestro de Conceptos". |
+| Exit Points | "Crear concepto" → Nuevo Concepto; clic en fila → Editar Concepto. |
 
 ---
 
 ## Reference Materials
 
-- Screenshot real de la app: `sketches/01-lista-de-conceptos-real.png`
-- App interactiva: `/conceptos` (kit-playground :3010) · App autocontenida: `propuesta-app.html`
-- UX spec §3 (List, Search & Filters); Épicas 1-5, 1-4
+- [Source: Épica 1-5 / Historias 1-5.01, 1-5.02 / FR21, FR22, FR23; Épica 1-4 / AC-015]
+- Mockup de referencia: `_design-ref/mockup-lista.png`
+- UX spec: `ux-design-specification.md` §3 (Lista, búsqueda y filtros)
 
 ---
 
@@ -72,9 +64,9 @@
 |-------|-----------|------|------|--------|
 | `01-lista-de-conceptos-v-space-md` | Vertical | space | md | — |
 
-#### ↕ `lista-de-conceptos-v-space-lg` — Separación entre la barra de búsqueda/filtros y la tabla de resultados
+#### ↕ `lista-de-conceptos-v-space-lg` — Separación entre el encabezado con acciones y la tabla
 
-#### ↕ `lista-de-conceptos-v-separator-md` — Divisor entre filas de la tabla del catálogo
+#### ↕ `lista-de-conceptos-h-space-md` — Ritmo horizontal entre los controles de búsqueda y filtros
 
 ---
 
@@ -93,42 +85,70 @@
 <!-- Objects go here. Use wds-add-object.js to append. -->
 
 
-### Section: Catálogo
+### Section: Encabezado
 
-#### MasterCrud Conceptos
+#### Titulo de la pagina
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-mastercrud-conceptos`
-
-| Property | Value |
-|----------|-------|
-| Component | MasterCrud (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.mastercrud.conceptos` |
-| SE | "Maestro de Conceptos" |
-| EN | "Concepts Master" |
-| Behavior | Orquesta lista, búsqueda, filtros y paginación; navigationType: page, activeByCompany: true, allowDelete: false |
-
-
-#### Búsqueda
-
-**OBJECT ID:** `lista-de-conceptos-catalogo-busqueda`
+**OBJECT ID:** `lista-de-conceptos-encabezado-titulo-de-la-pagina`
 
 | Property | Value |
 |----------|-------|
-| Component | Input (kit, dentro de MasterCrud) |
-| Translation Key | `lista.de.conceptos.catalogo.busqueda` |
+| Component | LayoutContent |
+| Translation Key | `lista.de.conceptos.encabezado.titulo.de.la.pagina` |
+| SE | "Conceptos de nómina" |
+| EN | "Payroll concepts" |
+| Behavior | Título H1 en el toolbar de la vista de contenido |
+
+
+#### Indicador de catalogo global
+
+**OBJECT ID:** `lista-de-conceptos-encabezado-indicador-de-catalogo-global`
+
+| Property | Value |
+|----------|-------|
+| Component | Badge |
+| Translation Key | `lista.de.conceptos.encabezado.indicador.de.catalogo.global` |
+| SE | "Catálogo global · 128" |
+| EN | "Global catalog · 128" |
+| Behavior | Muestra el alcance global y el conteo total del catálogo |
+
+
+#### Boton crear concepto
+
+**OBJECT ID:** `lista-de-conceptos-encabezado-boton-crear-concepto`
+
+| Property | Value |
+|----------|-------|
+| Component | Button |
+| Translation Key | `lista.de.conceptos.encabezado.boton.crear.concepto` |
+| SE | "Crear concepto" |
+| EN | "Create concept" |
+| Behavior | onClick: navegar a /nomina/conceptos/nuevo; gated por payroll.concepts.create |
+
+
+### Section: Busqueda y Filtros
+
+#### Campo de busqueda
+
+**OBJECT ID:** `lista-de-conceptos-busqueda-y-filtros-campo-de-busqueda`
+
+| Property | Value |
+|----------|-------|
+| Component | Input |
+| Translation Key | `lista.de.conceptos.busqueda.y.filtros.campo.de.busqueda` |
 | SE | "Buscar por código, nombre o abreviatura" |
 | EN | "Search by code, name or abbreviation" |
-| Behavior | Debounced; match parcial en code/name/abbreviation; estado en URL params |
+| Behavior | Debounced; coincidencia parcial en code/name/abbreviation; estado en URL |
 
 
 #### Filtro Naturaleza
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-filtro-naturaleza`
+**OBJECT ID:** `lista-de-conceptos-busqueda-y-filtros-filtro-naturaleza`
 
 | Property | Value |
 |----------|-------|
-| Component | Select (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.filtro.naturaleza` |
+| Component | Select |
+| Translation Key | `lista.de.conceptos.busqueda.y.filtros.filtro.naturaleza` |
 | SE | "Naturaleza: Todas / Devengo / Deducción" |
 | EN | "Nature: All / Earning / Deduction" |
 | Behavior | Filtra por nature_type |
@@ -136,93 +156,136 @@
 
 #### Filtro Modo
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-filtro-modo`
+**OBJECT ID:** `lista-de-conceptos-busqueda-y-filtros-filtro-modo`
 
 | Property | Value |
 |----------|-------|
-| Component | Select (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.filtro.modo` |
-| SE | "Modo: Todos + valores de ConceptsModeCodeEnum" |
-| EN | "Mode: All + ConceptsModeCodeEnum values" |
+| Component | Select |
+| Translation Key | `lista.de.conceptos.busqueda.y.filtros.filtro.modo` |
+| SE | "Modo: Todos + etiquetas de ConceptsModeCodeEnum" |
+| EN | "Mode: All + ConceptsModeCodeEnum labels" |
 | Behavior | Filtra por mode_code |
 
 
 #### Filtro Estado
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-filtro-estado`
+**OBJECT ID:** `lista-de-conceptos-busqueda-y-filtros-filtro-estado`
 
 | Property | Value |
 |----------|-------|
-| Component | Control segmentado (custom) |
-| Translation Key | `lista.de.conceptos.catalogo.filtro.estado` |
+| Component | ButtonGroup |
+| Translation Key | `lista.de.conceptos.busqueda.y.filtros.filtro.estado` |
 | SE | "Estado: Activo / Inactivo / Todos" |
 | EN | "Status: Active / Inactive / All" |
 | Behavior | Filtra por is_active resuelto por compañía |
 
 
-#### Botón Crear concepto
+### Section: Tabla de Conceptos
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-boton-crear-concepto`
+#### Tabla CRUD de conceptos
 
-| Property | Value |
-|----------|-------|
-| Component | Button (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.boton.crear.concepto` |
-| SE | "Crear concepto" |
-| EN | "Create concept" |
-| Behavior | globalAction de MasterCrud → navega a /conceptos/nuevo |
-
-
-#### Badge Naturaleza
-
-**OBJECT ID:** `lista-de-conceptos-catalogo-badge-naturaleza`
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-tabla-crud-de-conceptos`
 
 | Property | Value |
 |----------|-------|
-| Component | Badge (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.badge.naturaleza` |
+| Component | MasterCrud |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.tabla.crud.de.conceptos` |
+| SE | "Conceptos" |
+| EN | "Concepts" |
+| Behavior | navigationType page, activeByCompany true, companyRequired false, allowDelete false; orden por code asc; fila onClick abre editar |
+
+
+#### Columna Codigo
+
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-columna-codigo`
+
+| Property | Value |
+|----------|-------|
+| Component | Table |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.columna.codigo` |
+| SE | "Código" |
+| EN | "Code" |
+| Behavior | Monospace, texto primario |
+
+
+#### Columna Nombre
+
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-columna-nombre`
+
+| Property | Value |
+|----------|-------|
+| Component | Table |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.columna.nombre` |
+| SE | "Nombre" |
+| EN | "Name" |
+| Behavior | Texto |
+
+
+#### Chip Naturaleza
+
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-chip-naturaleza`
+
+| Property | Value |
+|----------|-------|
+| Component | Badge |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.chip.naturaleza` |
 | SE | "Devengo / Deducción" |
 | EN | "Earning / Deduction" |
-| Behavior | Color por nature_type |
+| Behavior | Badge verde Devengo / rojo Deducción según nature_type |
 
 
-#### Badge Estado
+#### Columna Modo de liquidacion
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-badge-estado`
-
-| Property | Value |
-|----------|-------|
-| Component | Badge (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.badge.estado` |
-| SE | "Activo / Inactivo" |
-| EN | "Active / Inactive" |
-| Behavior | Verde Activo / slate Inactivo |
-
-
-#### Indicador Override
-
-**OBJECT ID:** `lista-de-conceptos-catalogo-indicador-override`
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-columna-modo-de-liquidacion`
 
 | Property | Value |
 |----------|-------|
-| Component | Info / Badge (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.indicador.override` |
-| SE | "Override de empresa" |
-| EN | "Company override" |
-| Behavior | Marca filas cuyo estado proviene de concepts_overrides (no del base global) |
+| Component | Table |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.columna.modo.de.liquidacion` |
+| SE | "Modo de liquidación" |
+| EN | "Settlement mode" |
+| Behavior | Etiqueta de ConceptsModeCodeEnum |
 
 
-#### Acción Editar
+#### Chip Estado con indicador override
 
-**OBJECT ID:** `lista-de-conceptos-catalogo-accion-editar`
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-chip-estado-con-indicador-override`
 
 | Property | Value |
 |----------|-------|
-| Component | MasterCrud row action (kit) |
-| Translation Key | `lista.de.conceptos.catalogo.accion.editar` |
-| SE | "Editar" |
-| EN | "Edit" |
-| Behavior | Acción por fila → navega a /conceptos/$id |
+| Component | Badge |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.chip.estado.con.indicador.override` |
+| SE | "Activo / Inactivo · Override de empresa" |
+| EN | "Active / Inactive · Company override" |
+| Behavior | Badge Activo (verde) / Inactivo (slate); indicador Info en filas con override de compañía (AC-015) |
+
+
+#### Paginacion
+
+**OBJECT ID:** `lista-de-conceptos-tabla-de-conceptos-paginacion`
+
+| Property | Value |
+|----------|-------|
+| Component | Pagination |
+| Translation Key | `lista.de.conceptos.tabla.de.conceptos.paginacion` |
+| SE | "Mostrando 8 de 128 conceptos" |
+| EN | "Showing 8 of 128 concepts" |
+| Behavior | Paginación provista por MasterCrud |
+
+
+### Section: Estados
+
+#### Estado vacio
+
+**OBJECT ID:** `lista-de-conceptos-estados-estado-vacio`
+
+| Property | Value |
+|----------|-------|
+| Component | Info |
+| Translation Key | `lista.de.conceptos.estados.estado.vacio` |
+| SE | "No hay conceptos que coincidan con los filtros." |
+| EN | "No concepts match the filters." |
+| Behavior | Se muestra cuando la lista filtrada está vacía |
 
 ---
 
@@ -230,17 +293,13 @@
 
 | State | When | Appearance | Actions |
 |-------|------|------------|---------|
-| Loading | Al cargar | Filas skeleton (react-loading-skeleton) | — |
-| Default | Con datos | Tabla con 6 columnas ordenada por `code` | Buscar, filtrar, crear, editar |
-| Empty | Sin coincidencias | "No hay conceptos que coincidan con los filtros." | Limpiar filtros |
-| Con override | Fila con override de compañía | Indicador "Override de empresa" en la celda Estado | Editar |
+| Default | On load | — | — |
 
 ---
 
 ## Open Questions
 
-- ¿El filtro Estado tri-estado debe persistir por usuario (preset con `FormCacheSelector`) o solo en URL params?
-- ¿El indicador de override se muestra como dot con tooltip o como tag textual permanente en la celda?
+- —
 
 ---
 

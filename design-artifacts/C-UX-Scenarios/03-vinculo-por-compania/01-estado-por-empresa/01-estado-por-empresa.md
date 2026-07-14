@@ -1,12 +1,12 @@
 ← | →
 
-![01 Estado por empresa](sketches/01-estado-por-empresa-real.png)
+![01 Estado por Empresa](sketches/01-estado-por-empresa-concept.jpg)
 
 ← | →
 
 ---
 
-# 01 Estado por empresa
+# 01 Estado por Empresa
 
 ## Page Metadata
 
@@ -15,12 +15,10 @@
 | Scenario | 03 Vínculo por Compañía |
 | Page Number | 01 |
 | Platform | Web |
-| Page Type | Panel de gestión (dentro del formulario de concepto) |
-| Viewport | Desktop ≥1280px (responsive a lista apilada en móvil) |
-| Interaction | Toggle de activación por empresa + acciones masivas |
+| Page Type | Lista con acción de activación por compañía (MasterCrud, activeByCompany) |
+| Viewport | Desktop ≥1280px (responsive a tablet/móvil) |
+| Interaction | Seleccionar compañía, activar/desactivar por fila, confirmar desactivación |
 | Visibility | Authenticated |
-
-[Source: Épica 1-4 (Per-Company IsActive Overrides) — Historias 1-4.02 (activar), 1-4.03 (desactivar, NULL hereda base), 1-4.04 (resolución override-then-base)]
 
 ---
 
@@ -28,26 +26,19 @@
 
 | Property | Value |
 |----------|-------|
-| Purpose | Permitir que un usuario con contexto de compañía active o desactive un concepto para su empresa mediante el override `IsActive`, sin tocar la definición global. |
-| User Situation | Un usuario con `payroll.concepts.assign` gestiona qué conceptos están activos para su(s) empresa(s) a través del panel "Vínculo por compañía". |
-| Success Criteria | Activar/desactivar escribe `concepts_overrides(concepts_id, company_id, is_active)` afectando solo esa empresa; un override `NULL` hereda el base global; las filas con override no nulo se distinguen de las heredadas; el estado se resuelve override-then-base. |
-| Entry Points | Panel "Vínculo por compañía" dentro del formulario del concepto (`/conceptos/$id`). |
-| Exit Points | Regresa al formulario del concepto / a la lista. |
-
-### Success Criteria (de los AC de la historia)
-
-- **AC-E1-4.1 / AC-013 (FR18):** el usuario activa el concepto para su empresa y queda activo solo para ella.
-- **AC-E1-4.2 / AC-014 (FR19):** desactiva el concepto para su empresa sin afectar a otras.
-- **AC-E1-4.3 (FR20):** sin override propio se ve el estado base global; con override, su propio valor (`NULL` hereda base).
-- **AC-E1-4.4 / AC-015 (FR22):** el estado se resuelve por compañía (override ?? base) y las filas con override son distinguibles.
+| Purpose | Permitir a la usuaria de compañía activar/desactivar conceptos solo para su empresa, sin tocar la definición global ni otras compañías. |
+| User Situation | Camila (contexto de compañía) ajusta el conjunto de conceptos activos de su empresa. |
+| Success Criteria | Activar un concepto lo activa solo para esa compañía (AC-013); desactivar no afecta a otras compañías (AC-014); cuando no hay override propio se ve el estado base global, y cuando lo hay, el valor propio (FR20); la lista muestra el estado correctamente resuelto para la compañía con indicador de override (AC-015). |
+| Entry Points | NavigationRail → Nómina → "Maestro de Conceptos" (contexto de compañía). |
+| Exit Points | Permanece en la vista tras cada toggle; toast de confirmación. |
 
 ---
 
 ## Reference Materials
 
-- Screenshot real de la app: `sketches/01-estado-por-empresa-real.png` (panel "Vínculo por compañía" del editor)
-- App interactiva: `/conceptos/$id` (kit-playground :3010) · App autocontenida: `propuesta-app.html`
-- UX spec §4.7 (Per-company override management); Épica 1-4
+- [Source: Épica 1-4 / Historias 1-4.02, 1-4.03, 1-4.04 / FR18, FR19, FR20, FR22 / AC-013, AC-014, AC-015; RBAC payroll.concepts.assign]
+- Mockup de referencia: `_design-ref/mockup-lista.png` (estado por fila + indicador de override)
+- UX spec: `ux-design-specification.md` §3.1 (indicador de override), §4.7 (gestión por compañía)
 
 ---
 
@@ -73,7 +64,9 @@
 |-------|-----------|------|------|--------|
 | `01-estado-por-empresa-v-space-md` | Vertical | space | md | — |
 
-#### ↕ `estado-por-empresa-v-separator-md` — Divisor entre filas de empresa en el panel de vínculo
+#### ↕ `estado-por-empresa-v-space-md` — Separación entre el selector de compañía y la tabla de conceptos
+
+#### ↕ `estado-por-empresa-h-space-md` — Ritmo horizontal entre el estado y las acciones por fila
 
 ---
 
@@ -92,84 +85,116 @@
 <!-- Objects go here. Use wds-add-object.js to append. -->
 
 
-### Section: Vínculo por Compañía
+### Section: Encabezado
 
-#### Panel Vínculo por compañía
+#### Titulo de la pagina
 
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-panel-vinculo-por-compania`
-
-| Property | Value |
-|----------|-------|
-| Component | CompanyLinkPanel (custom) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.panel.vinculo.por.compania` |
-| SE | "Vínculo por compañía" |
-| EN | "Company link" |
-| Behavior | Lista de empresas del tenant con su estado resuelto (override ?? base) |
-
-
-#### Switch por empresa
-
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-switch-por-empresa`
+**OBJECT ID:** `estado-por-empresa-encabezado-titulo-de-la-pagina`
 
 | Property | Value |
 |----------|-------|
-| Component | Switch (kit) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.switch.por.empresa` |
-| SE | "Activo para la empresa" |
-| EN | "Active for company" |
-| Behavior | Escribe concepts_overrides(concepts_id, company_id, is_active); solo afecta esa empresa (AC-013/AC-014) |
+| Component | LayoutContent |
+| Translation Key | `estado.por.empresa.encabezado.titulo.de.la.pagina` |
+| SE | "Estado por empresa" |
+| EN | "Company status" |
+| Behavior | Vista en contexto de una compañía específica |
 
 
-#### Badge estado empresa
+#### Selector de compania
 
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-badge-estado-empresa`
-
-| Property | Value |
-|----------|-------|
-| Component | Badge (kit) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.badge.estado.empresa` |
-| SE | "Activo / Inactivo / Heredado" |
-| EN | "Active / Inactive / Inherited" |
-| Behavior | Verde Activo / slate Inactivo; Heredado cuando override es NULL |
-
-
-#### Indicador Override
-
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-indicador-override`
+**OBJECT ID:** `estado-por-empresa-encabezado-selector-de-compania`
 
 | Property | Value |
 |----------|-------|
-| Component | Info / Badge (kit) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.indicador.override` |
+| Component | Select |
+| Translation Key | `estado.por.empresa.encabezado.selector.de.compania` |
+| SE | "Empresa" |
+| EN | "Company" |
+| Behavior | MasterCrud activeByCompany; define el scope de compañía que resuelve el estado |
+
+
+### Section: Lista con Toggle
+
+#### Tabla de conceptos por compania
+
+**OBJECT ID:** `estado-por-empresa-lista-con-toggle-tabla-de-conceptos-por-compania`
+
+| Property | Value |
+|----------|-------|
+| Component | MasterCrud |
+| Translation Key | `estado.por.empresa.lista.con.toggle.tabla.de.conceptos.por.compania` |
+| SE | "Conceptos" |
+| EN | "Concepts" |
+| Behavior | Lista resuelta override-luego-base para la compañía activa (AC-015) |
+
+
+#### Indicador de override
+
+**OBJECT ID:** `estado-por-empresa-lista-con-toggle-indicador-de-override`
+
+| Property | Value |
+|----------|-------|
+| Component | Badge |
+| Translation Key | `estado.por.empresa.lista.con.toggle.indicador.de.override` |
 | SE | "Override de empresa" |
 | EN | "Company override" |
-| Behavior | Distingue filas con override no nulo de las heredadas del base (FR20) |
+| Behavior | Marca en filas cuyo estado viene de un override; heredadas del global sin marca (FR20/FR22) |
 
 
-#### Botón Vincular todas
+#### Toggle de activacion por fila
 
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-boton-vincular-todas`
-
-| Property | Value |
-|----------|-------|
-| Component | Button (kit) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.boton.vincular.todas` |
-| SE | "Vincular todas" |
-| EN | "Link all" |
-| Behavior | Activa el concepto para todas las empresas del tenant |
-
-
-#### Botón Desvincular todas
-
-**OBJECT ID:** `estado-por-empresa-vinculo-por-compania-boton-desvincular-todas`
+**OBJECT ID:** `estado-por-empresa-lista-con-toggle-toggle-de-activacion-por-fila`
 
 | Property | Value |
 |----------|-------|
-| Component | Button (kit) |
-| Translation Key | `estado.por.empresa.vinculo.por.compania.boton.desvincular.todas` |
-| SE | "Desvincular todas" |
-| EN | "Unlink all" |
-| Behavior | Desactiva el concepto en todas las empresas; pide confirmación |
+| Component | Switch |
+| Translation Key | `estado.por.empresa.lista.con.toggle.toggle.de.activacion.por.fila` |
+| SE | "Activo / Inactivo" |
+| EN | "Active / Inactive" |
+| Behavior | Escribe concepts_overrides(concepts_id, company_id, is_active) solo para la compañía activa (AC-013/AC-014) |
+
+
+#### Acciones por fila
+
+**OBJECT ID:** `estado-por-empresa-lista-con-toggle-acciones-por-fila`
+
+| Property | Value |
+|----------|-------|
+| Component | Dropdown |
+| Translation Key | `estado.por.empresa.lista.con.toggle.acciones.por.fila` |
+| SE | "Activar para mi empresa / Desactivar para mi empresa" |
+| EN | "Activate for my company / Deactivate for my company" |
+| Behavior | MasterCrud extra actions; gated por payroll.concepts.assign |
+
+
+### Section: Confirmaciones
+
+#### Dialogo confirmar desactivacion
+
+**OBJECT ID:** `estado-por-empresa-confirmaciones-dialogo-confirmar-desactivacion`
+
+| Property | Value |
+|----------|-------|
+| Component | Alert Dialog |
+| Translation Key | `estado.por.empresa.confirmaciones.dialogo.confirmar.desactivacion` |
+| SE | "¿Desactivar este concepto para tu empresa?" |
+| EN | "Deactivate this concept for your company?" |
+| Behavior | Confirm con texto de consecuencia antes de desactivar (AC-014) |
+
+
+### Section: Retroalimentacion
+
+#### Toast de exito
+
+**OBJECT ID:** `estado-por-empresa-retroalimentacion-toast-de-exito`
+
+| Property | Value |
+|----------|-------|
+| Component | Toast |
+| Translation Key | `estado.por.empresa.retroalimentacion.toast.de.exito` |
+| SE | "Estado actualizado para tu empresa." |
+| EN | "Status updated for your company." |
+| Behavior | Tras activar/desactivar sin afectar a otras compañías |
 
 ---
 
@@ -177,17 +202,13 @@
 
 | State | When | Appearance | Actions |
 |-------|------|------------|---------|
-| Heredado | Sin override para la empresa (`NULL`) | Badge "Heredado"; switch refleja el base global | Activar/Desactivar |
-| Override activo | `concepts_overrides.is_active = true` | Badge verde "Activo" + indicador "Override de empresa" | Desactivar |
-| Override inactivo | `concepts_overrides.is_active = false` | Badge slate "Inactivo" + indicador "Override de empresa" | Activar |
-| Confirmación | Desvincular todas / desactivar | Diálogo "¿Desactivar este concepto para tu empresa?" con texto de consecuencia | Confirmar / Cancelar |
+| Default | On load | — | — |
 
 ---
 
 ## Open Questions
 
-- ¿"Vincular/Desvincular todas" aplica a todas las empresas del tenant o solo a las visibles/seleccionadas por el usuario?
-- ¿El panel se muestra siempre o solo cuando el usuario tiene el permiso `payroll.concepts.assign`?
+- —
 
 ---
 

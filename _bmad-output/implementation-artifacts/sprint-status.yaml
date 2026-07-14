@@ -1,0 +1,54 @@
+# Sprint Status — Maestro de Conceptos de Nómina (feature 1)
+# Fuente de verdad del estado de implementación (BMAD / sa-quick-dev).
+# Generado 2026-07-14. Alcance de esta sesión: SOLO frontend sobre el prototipo
+# design-artifacts/_kit-playground (decisión del usuario). Las historias de backend
+# (.NET/EF/MasterPattern) quedan 'blocked' porque este repo no tiene proyecto backend.
+
+project_name: Maestro de Conceptos de Nómina
+feature: maestro-conceptos
+generated: 2026-07-14
+implementation_target: design-artifacts/_kit-playground   # prototipo Vite + React + siesa-ui-kit
+
+# Fuente shardeada de la épica (no hay epics.md consolidado; fue shardeado)
+epic-1-source: _bmad-output/planning-artifacts/epics/epic-feat-1-maestro-de-conceptos-de-nomina.md
+
+development_status:
+  epic-1: in-progress
+
+  # --- Backend (fuera de alcance en este repo: no hay solución .NET) ---
+  1-1.01-domain-model-enums-db-schema: blocked          # backend-only
+  1-1.02-masterpattern-definition-service: blocked      # backend-only
+  1-1.03-create-command-is-base-mode-0-endpoint: blocked
+  1-1.04-update-command-update-global-gating: blocked
+  1-1.05-change-status-lifecycle: blocked
+  1-1.06-rbac-policies: blocked
+  1-2.01-unique-code: blocked
+  1-2.02-single-concept-per-mode: blocked
+  1-2.03-nature-mode-restrictions: blocked
+  1-2.04-mode-3-mandatory-grouping: blocked
+  1-2.05-intra-mode-uniqueness: blocked
+  1-2.06-mode-7-proportional-consistency: blocked
+  1-2.07-non-negative-decimals: blocked
+  1-3.01-watched-field-guard-trigger: blocked
+  1-3.02-reference-scan-block-error: blocked
+  1-3.03-free-non-critical-edits: blocked
+  1-4.01-overrides-entity-schema: blocked
+  1-4.02-activate-for-company: blocked
+  1-4.03-deactivate-for-company: blocked
+  1-4.04-company-resolved-list: blocked
+  1-6.01-publish-events: blocked
+  1-6.02-projection-sync-health: blocked
+
+  # --- Frontend / UI (EN ALCANCE — prototipo _kit-playground) ---
+  1-5.01-mastercrud-list-view-override-indicator: done
+  1-5.02-search-and-filters: done
+  1-5.03-datos-generales-dynamic-config-por-modo: in-progress  # FAIL: ATDD 1.03-E2E-04 (round-trip modo al recargar) no pasó tras 3 intentos; 5/6 green. Impl aplicada; requiere atención manual.
+  1-5.04-lookupfield-fk-selectors: done
+  1-5.05-equivalencias-contables-panel: done
+  1-5.06-attachments-component: done
+
+# Notas:
+# - 'blocked' = fuera de alcance en esta sesión (no hay codebase backend). NO se procesan.
+# - Las 6 historias de Epic 1-5 se procesan con el pipeline sa-quick-dev (frontend).
+# - Varias historias de Epic 1-5 ya están parcialmente implementadas en el prototipo
+#   (lista, búsqueda, formulario dinámico por modo, LookupField); dev-story las refina.

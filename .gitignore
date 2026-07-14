@@ -1,4 +1,13 @@
 node_modules/
+# Backup local del deliverable previo (no versionar)
+bk__da/
+# Copia suelta pre-existente fuera del alcance WDS (design_artifacts=design-artifacts/)
+apps/frontend/
+# Salidas de build del harness (el entregable es propuesta-app.html)
+design-artifacts/_kit-playground/dist/
+design-artifacts/_kit-playground/dist-single/
+design-artifacts/_kit-playground/test-results/
+design-artifacts/_kit-playground/*.tsbuildinfo
 .claude/commands/get-features/oauth-config.json
 .claude/commands/get-features/tokens.json
 .vscode/settings.json

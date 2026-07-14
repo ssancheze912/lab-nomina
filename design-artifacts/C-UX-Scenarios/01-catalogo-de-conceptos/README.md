@@ -1,6 +1,6 @@
 # Scenario 01: 01 Catálogo de Conceptos
 
-**Description:** Un usuario autenticado navega el catálogo global de conceptos de nómina: lista, búsqueda, filtros y estado resuelto por compañía.
+**Description:** El usuario explora y busca el catálogo global de conceptos de nómina con estado resuelto por compañía.
 
 **Trigger Map:** [Link to trigger map]()
 
@@ -10,7 +10,7 @@
 
 | # | Page | File | Status |
 |---|------|------|--------|
-| 01 | 01 Lista de conceptos | [01-lista-de-conceptos.md](01-lista-de-conceptos/01-lista-de-conceptos.md) | Complete |
+| — | (no pages yet) | — | — |
 
 ---
 

@@ -2,91 +2,76 @@
 type: wds-trigger-map
 status: bridged-from-planning
 source: siesa-planning-bridge
-generated_date: "2026-07-13"
+generated_date: "2026-07-14"
 source_files:
   - _bmad-output/planning-artifacts/PRD.md
-  - _bmad-output/planning-artifacts/ux-design-specification.md
   - _bmad-output/planning-artifacts/product-brief-maestro-conceptos.md
-  - _bmad-output/planning-artifacts/epics.md
+  - _bmad-output/planning-artifacts/epics/epic-feat-1-maestro-de-conceptos-de-nomina.md
 stepsCompleted:
-  - personas
-  - driving-forces
-  - business-goals-triggers
-  - feature-impact
+  - step-02-bridge
 ---
 
 # Trigger Map — Maestro de Conceptos de Nómina
 
-> Phase 2 prerequisite (WDS) generated from the PRD + epics. Maps user psychology to business goals. This is what Freya uses to create UX scenarios. Prose in English; persona names and example UI text in Spanish.
+> Prerequisito de Fase 2 (WDS) generado desde el PRD + épicas. Mapea la psicología del usuario a los objetivos de negocio. Es lo que Freya usa para crear escenarios.
 
 ## Personas
 
-> One persona per file: `B-Trigger-Map/NN-persona-<nombre>-<arquetipo>.md`. Alliterative names. Summary below.
-
 | Persona | Arquetipo | Awareness stage | Archivo |
 |---|---|---|---|
-| Andrés el Administrador de Nómina | Global Payroll Administrator (tenant scope) | Most Aware (power user, ready to author) | `01-persona-andres-el-administrador-de-nomina.md` |
-| Camila con Contexto de Compañía | Company-context payroll user (single company) | Product Aware (knows the product, needs low friction) | `02-persona-camila-con-contexto-de-compania.md` |
+| Andrés el Administrador de Nómina | Administrador Global de Nómina | Most Aware | B-Trigger-Map/01-persona-andres-el-administrador-de-nomina.md |
+| Camila con Contexto de Compañía | Usuaria de nómina con contexto de compañía | Product Aware | B-Trigger-Map/02-persona-camila-con-contexto-de-compania.md |
 
-Secondary, non-UI consumers (payroll-liquidation engine, `payment-payroll`) are not personas: they consume the projected `concepts_prj` via events and have no interface.
-
-## Driving Forces (per persona)
+## Driving Forces (por persona)
 
 ### Andrés el Administrador de Nómina
 
-**Positive forces** (desires, aspirations):
-- Author one correct, complete, consistent catalog once for the whole tenant — feel in command of a complex domain.
-- Be guided through ~28 modes and ~90 fields so only the relevant fields for the selected `mode_code` / `nature_type` are ever shown.
-- Trust that structural edits are safe against active payroll (reference safety), and that governance (`update_global`) protects the shared definition.
+**Fuerzas positivas** (deseos, aspiraciones):
+- Autorar el catálogo una vez, canónico y consistente para todo el tenant.
+- Un formulario mode-aware que lo guíe e impida combinaciones inválidas.
+- Confianza de que sus ediciones son seguras frente a referencias activas.
 
-**Negative forces** (fears, frustrations):
-- Fear of silently corrupting in-flight payroll by editing a critical field (e.g. `mode_code`) on a referenced concept.
-- Frustration with all-at-once forms that invite invalid combinations (wrong nature for a mode, missing mandatory grouping, duplicate single-instance mode).
-- Anxiety that a duplicate `code` or a negative decimal slips through and breaks liquidation downstream.
-
-[Source: product-brief-maestro-conceptos.md §Who This Serves; ux-design-specification.md §1.2]
+**Fuerzas negativas** (miedos, frustraciones):
+- Corromper silenciosamente nómina activa al cambiar un campo crítico de un concepto referenciado.
+- Perderse en ~90 campos y ~28 modos sin guía.
+- Deriva/duplicación de definiciones entre compañías.
 
 ### Camila con Contexto de Compañía
 
-**Positive forces:**
-- Control precisely which concepts are active for *her* company, independently of every other company.
-- See a list that already reflects her company's resolved status (override-then-base) without hunting.
-- Understand at a glance which rows are her company's override vs inherited global base.
+**Fuerzas positivas** (deseos, aspiraciones):
+- Activar/desactivar conceptos para su compañía de forma precisa y sin fricción.
+- Ver el estado correcto por concepto para su compañía y distinguir override de herencia.
 
-**Negative forces:**
-- Fear of accidentally editing the shared global definition when she only meant to flip her company's switch.
-- Frustration if activating/deactivating a concept for her company were to affect another company.
-- Anxiety about not knowing whether a concept's status is her override or the inherited base.
+**Fuerzas negativas** (miedos, frustraciones):
+- Creer que edita la definición compartida cuando solo cambia el estado de su compañía.
+- Afectar sin querer a otra compañía o al global.
 
-[Source: ux-design-specification.md §1.2, §4.7; PRD.md FR18–FR22]
+[Source: PRD.md §Problem Statement, §Target Users; product-brief-maestro-conceptos.md §The Problem]
 
 ## Business Goals ↔ Triggers
 
-| Business goal | User trigger | Persona |
+| Objetivo de negocio | Trigger del usuario | Persona |
 |---|---|---|
-| Guided authoring of a complex master (PRD G5) | "I selected a mode and only its relevant fields appeared — I'm not overwhelmed." | Andrés |
-| Correct-by-construction (PRD G3) | "The form auto-locked Naturaleza for this mode, so I can't pick an invalid nature." | Andrés |
-| Safe evolution (PRD G4) | "A banner warns me this concept is referenced; critical fields are locked before I break payroll." | Andrés |
-| Per-company activation without drift (PRD G2) | "I activated this concept for my company only, and other companies are untouched." | Camila |
-| Governance & clarity | "It's unmistakable that I'm toggling my company's switch, not editing the global definition." | Camila |
+| G3 — Configuración correcta-por-construcción | "Necesito crear/editar un concepto sin equivocarme en la configuración del modo" | Andrés |
+| G4 — Evolución segura | "Necesito editar un concepto sin romper nómina en curso" | Andrés |
+| G2 — Activación por compañía sin deriva | "Necesito que este concepto esté (in)activo solo para mi compañía" | Camila |
+| G1 — Fuente única de verdad | "Necesito ver y buscar un catálogo global consistente" | Andrés, Camila |
 
-[Source: product-brief-maestro-conceptos.md §Success Criteria; ux-design-specification.md §1.3]
+[Source: PRD.md §Goals, §Success Metrics]
 
 ## Feature Impact
 
-> Full detail in `B-Trigger-Map/feature-impact.md` (epic/feature × persona × driving force). Highlights:
+> Detalle completo en `B-Trigger-Map/feature-impact.md` (épica/feature × persona × driving force).
 
 | Épica / Feature | Persona | Driving force | Impacto |
 |---|---|---|---|
-| 1-1 Concept CRUD & Global Master Foundation | Andrés | Author once, in command | Enables canonical authoring with `update_global` governance |
-| 1-2 Business-Rule Validation Engine | Andrés | Fear of invalid config | Blocks duplicate code / wrong nature / missing grouping with field-scoped Spanish messages |
-| 1-3 Reference-Safe Editing | Andrés | Fear of corrupting live payroll | Locks watched critical fields + explains why before save |
-| 1-4 Per-Company IsActive Overrides | Camila | Control her company only | Activate/deactivate scoped to her company, no cross-company impact |
-| 1-5 Dynamic Form, List & Lookups | Andrés + Camila | Guided, low-friction | Progressive disclosure form + list with override indicator |
-| 1-6 Projection Sync & Events | (downstream, non-UI) | Trustworthy downstream data | `concepts_prj` stays consistent — no user-facing surface |
+| 1-5 Formulario dinámico mode-aware | Andrés | Guía por modo / no perderse en ~90 campos | Divulgación progresiva por `mode_code`/`nature_type`; naturaleza auto-lock |
+| 1-3→1-5 Bloqueo por referencia | Andrés | No corromper nómina activa | Campos críticos bloqueados con explicación (AC-011/AC-012) |
+| 1-4→1-5 Activar/Desactivar por compañía | Camila | Control preciso sin afectar a otras | Toggle escribe `concepts_overrides` solo para su compañía (AC-013/AC-014) |
+| 1-5 Lista + indicador de override | Andrés, Camila | Estado correcto de un vistazo | Estado resuelto override-luego-base + indicador (AC-015) |
 
-[Source: epics.md §Epic List]
+[Source: epic-feat-1-maestro-de-conceptos-de-nomina.md]
 
 ---
 
-_Provenance: derived from the files in `source_files`. Items the planning did not specify are marked `⚠️ [Assumption — confirm]` in the persona files (awareness stage, motivational framing)._
+_Provenance: derivado de los archivos en `source_files`. Marcar `⚠️ [Asunción — confirmar]` donde el planning no lo especifica._

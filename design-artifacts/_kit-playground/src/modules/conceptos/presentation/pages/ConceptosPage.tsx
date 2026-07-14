@@ -1,107 +1,108 @@
-import { useState, type CSSProperties } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { useConceptos } from '../../application/hooks/useConceptos'
-import { modeLabel } from '../../domain/concepto.enums'
-import type { Concepto } from '../../domain/concepto.types'
+import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/react/20/solid'
+import { conceptosDB, CATALOGO_STATS } from '@/lib/mock/conceptos.mock'
+import { Breadcrumb, NaturalezaPill, EstadoPill } from '../components/shared'
 
-const TOTAL = 128 // Catálogo global (fijo, como en el mockup)
-
-const th: CSSProperties = {
-  fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-wide)',
-  textTransform: 'uppercase', color: 'var(--text-secondary)',
+const thStyle: React.CSSProperties = {
+  textAlign: 'left',
+  padding: '12px 16px',
+  fontSize: 'var(--text-xs)',
+  fontWeight: 'var(--weight-bold)',
+  letterSpacing: 'var(--tracking-wide)',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)',
+  background: 'var(--secondary-50)',
+  borderBottom: '1px solid var(--border-subtle)',
 }
-const GRID = '90px 1fr 150px 280px 110px'
-
-function Pill({ bg, fg, children }: { bg: string; fg: string; children: string }) {
-  return (
-    <span style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', padding: 'var(--space-1) var(--space-3)', borderRadius: 'var(--radius-full)', background: bg, color: fg }}>
-      {children}
-    </span>
-  )
+const tdStyle: React.CSSProperties = {
+  padding: '14px 16px',
+  fontSize: 'var(--text-sm)',
+  color: 'var(--text-primary)',
+  borderBottom: '1px solid var(--border-subtle)',
 }
-
-const searchIcon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-)
 
 export function ConceptosPage() {
   const navigate = useNavigate()
-  const [search, setSearch] = useState('')
-  const { data } = useConceptos({ limit: 8, search: search || undefined })
-  const rows = (data?.data ?? []) as Concepto[]
+  const [query, setQuery] = useState('')
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return conceptosDB
+    return conceptosDB.filter(
+      (c) => c.codigo.toLowerCase().includes(q) || c.nombre.toLowerCase().includes(q),
+    )
+  }, [query])
 
   return (
     <div>
-      {/* Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-4)' }}>
-        <a href="#" onClick={(e) => e.preventDefault()}>Nómina</a>
-        <span style={{ color: 'var(--text-muted)' }}>/</span>
-        <a href="#" onClick={(e) => e.preventDefault()}>Maestros</a>
-        <span style={{ color: 'var(--text-muted)' }}>/</span>
-        <span style={{ color: 'var(--text-secondary)' }}>Conceptos</span>
-      </div>
+      <Breadcrumb items={[{ label: 'Nómina', to: '/conceptos' }, { label: 'Maestros', to: '/conceptos' }, { label: 'Conceptos' }]} />
 
-      {/* Título + acciones */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-5)' }}>
-        <h1 style={{ margin: 0, fontSize: 'var(--text-3xl)', fontWeight: 'var(--weight-bold)', lineHeight: 'var(--leading-tight)' }}>Conceptos de nómina</h1>
-        <Pill bg="var(--info-100)" fg="var(--info-700)">{`Catálogo global · ${TOTAL}`}</Pill>
-        <div style={{ flex: 1 }} />
-        <div style={{ position: 'relative', width: 320 }}>
-          <span style={{ position: 'absolute', left: 'var(--space-3)', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', display: 'grid', placeItems: 'center' }}>{searchIcon}</span>
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por código o nombre"
-            style={{ width: '100%', height: 40, boxSizing: 'border-box', padding: '0 var(--space-4) 0 var(--space-8)', fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', color: 'var(--text-primary)', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)', background: 'var(--surface-card)', outline: 'none' }}
-          />
+      {/* Encabezado */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-4)', marginBottom: 'var(--space-6)', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+          <h1 style={{ margin: 0, fontSize: 'var(--text-3xl)', fontWeight: 'var(--weight-bold)', color: 'var(--text-primary)', letterSpacing: 'var(--tracking-tight)' }}>
+            Conceptos de nómina
+          </h1>
+          <span style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 12px', borderRadius: 'var(--radius-full)', background: 'var(--primary-100)', color: 'var(--primary-700)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-bold)' }}>
+            Catálogo global · {CATALOGO_STATS.total}
+          </span>
         </div>
-        <button
-          onClick={() => navigate({ to: '/conceptos/nuevo' })}
-          style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', height: 40, fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-bold)', padding: '0 var(--space-5)', border: '1px solid var(--primary-700)', color: 'var(--text-inverse)', background: 'var(--primary-600)', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          Crear concepto
-        </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+          <div style={{ position: 'relative', width: 320 }}>
+            <MagnifyingGlassIcon width={18} height={18} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar por código o nombre"
+              style={{ width: '100%', height: 40, borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-subtle)', background: 'var(--surface-card)', padding: '0 var(--space-3) 0 38px', fontSize: 'var(--text-sm)', color: 'var(--text-primary)', outline: 'none' }}
+            />
+          </div>
+          <button
+            onClick={() => navigate({ to: '/conceptos/nuevo' })}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', height: 40, padding: '0 var(--space-4)', borderRadius: 'var(--radius-lg)', border: 'none', background: 'var(--primary-600)', color: '#fff', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-bold)', cursor: 'pointer', boxShadow: 'var(--shadow-sm)' }}
+          >
+            <PlusIcon width={18} height={18} /> Crear concepto
+          </button>
+        </div>
       </div>
 
       {/* Tabla */}
-      <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-6)', background: 'var(--surface-sunken)' }}>
-          <div style={th}>Código</div>
-          <div style={th}>Nombre</div>
-          <div style={th}>Naturaleza</div>
-          <div style={th}>Modo de liquidación</div>
-          <div style={th}>Estado</div>
-        </div>
-
-        {rows.map((r) => (
-          <div
-            key={r.id}
-            onClick={() => navigate({ to: '/conceptos/$id', params: { id: String(r.id) } })}
-            style={{ display: 'grid', gridTemplateColumns: GRID, alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-6)', borderTop: '1px solid var(--border-subtle)', cursor: 'pointer' }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--secondary-50)')}
-            onMouseLeave={(e) => (e.currentTarget.style.background = '')}
-          >
-            <div style={{ fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-bold)', fontVariantNumeric: 'tabular-nums' }}>{r.code}</div>
-            <div style={{ fontSize: 'var(--text-sm)' }}>{r.name}</div>
-            <div>
-              {r.natureType === 'Devengo'
-                ? <Pill bg="var(--success-100)" fg="var(--success-700)">Devengo</Pill>
-                : <Pill bg="var(--danger-100)" fg="var(--danger-700)">Deducción</Pill>}
-            </div>
-            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{modeLabel(r.modeCode)}</div>
-            <div>
-              {r.isActive
-                ? <Pill bg="var(--primary-100)" fg="var(--primary-700)">Activo</Pill>
-                : <Pill bg="var(--secondary-100)" fg="var(--secondary-600)">Inactivo</Pill>}
-            </div>
-          </div>
-        ))}
-
-        <div style={{ display: 'flex', alignItems: 'center', padding: 'var(--space-3) var(--space-6)', borderTop: '1px solid var(--border-subtle)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-          {`Mostrando ${rows.length} de ${TOTAL} conceptos`}
-        </div>
+      <div style={{ background: 'var(--surface-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)', overflow: 'hidden', boxShadow: 'var(--shadow-xs)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              <th style={{ ...thStyle, width: 120 }}>Código</th>
+              <th style={thStyle}>Nombre</th>
+              <th style={{ ...thStyle, width: 160 }}>Naturaleza</th>
+              <th style={{ ...thStyle, width: 260 }}>Modo de liquidación</th>
+              <th style={{ ...thStyle, width: 120 }}>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((c) => (
+              <tr
+                key={c.id}
+                onClick={() => navigate({ to: '/conceptos/$id', params: { id: c.id } })}
+                style={{ cursor: 'pointer' }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--secondary-50)')}
+                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+              >
+                <td style={{ ...tdStyle, fontWeight: 'var(--weight-bold)' }}>{c.codigo}</td>
+                <td style={tdStyle}>{c.nombre}</td>
+                <td style={tdStyle}><NaturalezaPill value={c.naturaleza} /></td>
+                <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{c.modoLiquidacion}</td>
+                <td style={tdStyle}><EstadoPill value={c.estado} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+
+      <p style={{ marginTop: 'var(--space-4)', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
+        Mostrando {rows.length} de {CATALOGO_STATS.total} conceptos
+      </p>
     </div>
   )
 }

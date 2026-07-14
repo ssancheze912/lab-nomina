@@ -6,9 +6,11 @@ import { ShellAuthProvider } from '@/providers/ShellAuthProvider'
 import { routeTree } from './routes/routeTree.gen'
 import type { ShellAuthContext } from '@/types/shell-contract'
 
-// En build single-file se sirve desde file:// → hash routing.
-const isSingleFile = Boolean((import.meta.env as Record<string, unknown>).VITE_SINGLEFILE)
-const router = createRouter({ routeTree, ...(isSingleFile ? { history: createHashHistory() } : {}) })
+const router = createRouter({
+  routeTree,
+  // El bundle de un solo archivo se abre por file:// → hash routing.
+  history: import.meta.env.VITE_SINGLEFILE ? createHashHistory() : undefined,
+})
 
 declare module '@tanstack/react-router' {
   interface Register {

@@ -1,28 +1,30 @@
-import type { Concepto } from '@/modules/conceptos/domain/concepto.types'
+import type { Concepto, CatalogoStats } from '@/modules/conceptos/domain/concepto.types'
 
-const seed: Concepto[] = [
-  { id: 1, code: '0101', name: 'Salario básico', natureType: 'Devengo', modeCode: 1, abbreviation: 'SAL', isActive: true, description: 'Remuneración ordinaria por tiempo laborado.', baseMode1Percentage: 100 },
-  { id: 2, code: '0120', name: 'Horas extras diurnas', natureType: 'Devengo', modeCode: 1, abbreviation: 'HED', isActive: true, baseMode1Percentage: 125 },
-  { id: 3, code: '0125', name: 'Horas extras nocturnas', natureType: 'Devengo', modeCode: 1, abbreviation: 'HEN', isActive: true, baseMode1Percentage: 175 },
-  { id: 4, code: '0210', name: 'Auxilio de transporte', natureType: 'Devengo', modeCode: 3, abbreviation: 'AUXT', isActive: true, isProportionalTransportSubsidy: true, mode3ConceptGroupingId: 'GRP-002' },
-  { id: 5, code: '0215', name: 'Auxilio de conectividad', natureType: 'Devengo', modeCode: 2, abbreviation: 'CONX', isActive: true },
-  { id: 6, code: '0305', name: 'Prima legal', natureType: 'Devengo', modeCode: 10, abbreviation: 'PRIMA', isActive: true, description: 'Prima de servicios legal (junio/diciembre).' },
-  { id: 7, code: '0310', name: 'Cesantías', natureType: 'Devengo', modeCode: 13, abbreviation: 'CES', isActive: true },
-  { id: 8, code: '0410', name: 'Intereses de cesantías', natureType: 'Devengo', modeCode: 14, abbreviation: 'INTC', isActive: true, calculationInterest: 0, interestPercentage: 12 },
-  { id: 9, code: '0500', name: 'Vacaciones', natureType: 'Devengo', modeCode: 20, abbreviation: 'VAC', isActive: true },
-  { id: 10, code: '0510', name: 'Indemnización', natureType: 'Devengo', modeCode: 19, abbreviation: 'INDEM', isActive: false },
-  { id: 11, code: '0520', name: 'Aporte salud EPS', natureType: 'Deduccion', modeCode: 6, abbreviation: 'SALUD', isActive: true, healthModality: 0, mode6ConceptGroupingId: 'GRP-001' },
-  { id: 12, code: '0530', name: 'Aporte pensión AFP', natureType: 'Deduccion', modeCode: 16, abbreviation: 'PENS', isActive: true, pensionModality: 0, mode16ConceptGroupingId: 'GRP-001' },
-  { id: 13, code: '0540', name: 'Retención en la fuente', natureType: 'Deduccion', modeCode: 4, abbreviation: 'RTEF', isActive: true },
-  { id: 14, code: '0640', name: 'Libranza Banco Popular', natureType: 'Deduccion', modeCode: 7, abbreviation: 'LIBR', isActive: false, installmentType: 1, fixedInstallment: 0, periodInstallment: 1, maxCap: 1 },
-  { id: 15, code: '0650', name: 'Préstamo empresa', natureType: 'Deduccion', modeCode: 8, abbreviation: 'PREST', isActive: true },
-  { id: 16, code: '0700', name: 'Destajo confección', natureType: 'Devengo', modeCode: 5, abbreviation: 'DEST', isActive: true, unitPieceworkAmount: 1500 },
-  { id: 17, code: '0800', name: 'Compensación flexible pensión', natureType: 'Devengo', modeCode: 60, abbreviation: 'FLEX', isActive: true, flexCompProductType: 0, flexCompPaymentMethod: 2 },
+// BD en memoria del catálogo global de conceptos (mock del prototipo).
+// Las 8 filas visibles coinciden con el diseño de referencia; el total del
+// catálogo es 128 (ver CATALOGO_STATS).
+export const conceptosDB: Concepto[] = [
+  { id: '1', codigo: '0101', nombre: 'Salario básico',          naturaleza: 'Devengo',   modoLiquidacion: 'Tiempo laborado',                 estado: 'Activo' },
+  { id: '2', codigo: '0120', nombre: 'Horas extras diurnas',    naturaleza: 'Devengo',   modoLiquidacion: 'Tiempo laborado',                 estado: 'Activo' },
+  { id: '3', codigo: '0210', nombre: 'Auxilio de transporte',   naturaleza: 'Devengo',   modoLiquidacion: 'Subsidio de transporte',          estado: 'Activo' },
+  { id: '4', codigo: '0305', nombre: 'Prima legal',             naturaleza: 'Devengo',   modoLiquidacion: 'Prima legal',                     estado: 'Activo' },
+  { id: '5', codigo: '0410', nombre: 'Intereses de cesantías',  naturaleza: 'Devengo',   modoLiquidacion: 'Intereses de cesantías',          estado: 'Activo' },
+  { id: '6', codigo: '0520', nombre: 'Aporte salud EPS',        naturaleza: 'Deducción', modoLiquidacion: 'Aportes a salud (EPS)',           estado: 'Activo' },
+  { id: '7', codigo: '0530', nombre: 'Aporte pensión AFP',      naturaleza: 'Deducción', modoLiquidacion: 'Aportes a pensión (AFP)',         estado: 'Activo' },
+  { id: '8', codigo: '0640', nombre: 'Libranza Banco Popular',  naturaleza: 'Deducción', modoLiquidacion: 'Cuotas / deducciones periódicas', estado: 'Inactivo' },
 ]
 
-// Base de datos en memoria (mutable para simular CRUD)
-export let conceptoDb: Concepto[] = [...seed]
-
-export function resetConceptoDb() {
-  conceptoDb = [...seed]
+export const CATALOGO_STATS: CatalogoStats = {
+  total: 128,
+  devengos: 87,
+  deducciones: 41,
+  porModo: [
+    { label: 'Tiempo laborado', count: 34 },
+    { label: 'Cuotas y libranzas', count: 22 },
+    { label: 'Tiempo no laborado', count: 18 },
+    { label: 'Salud y pensión', count: 12 },
+    { label: 'Cesantías y prima', count: 11 },
+    { label: 'Retención en la fuente', count: 0 },
+    { label: 'Otros modos', count: 31 },
+  ],
 }

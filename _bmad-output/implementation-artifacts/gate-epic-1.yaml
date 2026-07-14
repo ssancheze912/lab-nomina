@@ -1,0 +1,79 @@
+# Quality Gate Decision — testarch-trace (TEA)
+schema: 1
+scope: epic
+epic: "1"
+epic_slice: "1-5"   # frontend-only slice (Dynamic Form, List & Lookups)
+epic_name: "Maestro de Conceptos de Nómina — Dynamic Form, List & Lookups (siesa-ui-kit)"
+story_range: ["1-5.01", "1-5.02", "1-5.03", "1-5.04", "1-5.05", "1-5.06"]
+reviewer: "TEA (testarch-trace)"
+date: "2026-07-14"
+
+gate: FAIL
+
+reason: >
+  A P0 scenario has failing evidence. 1.03-E2E-04 (payload reduction on mode round-trip,
+  story 1-5.03 AC5, risk R3) is RED after 3 fix attempts, so P0 coverage = 87.5% (< 100%
+  required). Per deterministic rule, existing evidence that does not meet a threshold => FAIL,
+  which overrides the otherwise-passing P1 (100%) and overall (98%) numbers.
+
+evidence:
+  command: "npx playwright test"
+  framework: "Playwright E2E (chromium)"
+  environment: "standalone prototype :3010 (design-artifacts/_kit-playground)"
+  totals: { total: 50, passed: 49, failed: 1 }   # incl. home.spec smoke
+  epic_scenarios: { total: 49, passed: 48, failed: 1 }
+
+coverage:
+  P0: { total: 8, passed: 7, failed: 1, pct: 87.5, threshold: 100, meets: false }
+  P1: { total: 13, passed: 13, failed: 0, pct: 100.0, threshold: 90, meets: true }
+  P2: { total: 28, passed: 28, failed: 0, pct: 100.0, threshold: null, meets: true }
+  overall: { total: 49, passed: 48, failed: 1, pct: 98.0, threshold: 80, meets: true }
+
+rules_applied:
+  PASS: "P0 >= 100% AND P1 >= 90% AND overall >= 80%"
+  CONCERNS: "threshold UNKNOWN OR evidence MISSING/INCOMPLETE OR within 10% of threshold"
+  FAIL: "evidence exists but does not meet threshold"
+  decision_driver: "FAIL — P0 has real failing evidence (1.03-E2E-04)."
+
+top_issues:
+  - id: GAP-1
+    severity: high
+    priority: P0
+    scenario: "1.03-E2E-04"
+    story: "1-5.03"
+    ac: "AC5 (hidden fields dropped from submit payload)"
+    risk: "R3 — stale/irrelevant mode fields leak into submit payload (payroll corruption)"
+    status: RED
+    finding: >
+      Mode round-trip 0->7->0: after selecting mode 7 the Modo control still reads
+      'Tiempo laborado' (expected 'Cuotas'); the mode switch is not reflected as driven,
+      so the payload-reduction assertion cannot validate stale-key dropping.
+    detail: "3 fix attempts exhausted; test remains failing."
+  - id: GAP-2
+    severity: low
+    priority: mixed
+    status: MISSING
+    finding: >
+      Vitest unit/component scenarios deferred (framework not installed): 1.03-U-06 (P0),
+      1.03-U-07/08 (P1), 1.04-CT-02 (P1), 1.04-CT-04 (P2), X-U-01 (P2). Behavior largely
+      covered at E2E; isolated unit assertions absent.
+  - id: GAP-3
+    severity: low
+    priority: P2
+    status: MISSING
+    finding: "Non-negative decimals (X-U-01 / X-E2E-02) not implemented in the FE slice."
+
+out_of_scope:
+  note: "Backend epics 1-1..1-4, 1-6 (schema, rule engine, reference guard, overrides, projection sync) — no .NET code in repo; stories `blocked`. Not traced."
+
+waiver: { active: false }
+
+recommendation: >
+  Fix 1.03-E2E-04 (make the Modo change apply/reflect during the driven round-trip and
+  assert stale mode-7 keys are dropped from buildSubmitPayload) to bring P0 to 100% and
+  clear the gate to PASS. Optionally add the deferred unit scenarios (esp. 1.03-U-06 P0)
+  once Vitest is available to fully retire GAP-2.
+
+artifacts:
+  traceability_matrix: "_bmad-output/implementation-artifacts/traceability-matrix-epic-1.md"
+  gate: "_bmad-output/implementation-artifacts/gate-epic-1.yaml"

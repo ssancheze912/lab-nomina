@@ -1,6 +1,6 @@
 # Scenario 03: 03 Vínculo por Compañía
 
-**Description:** Un usuario con contexto de compañía activa o desactiva conceptos para su empresa mediante el override IsActive, sin tocar la definición global.
+**Description:** La usuaria con contexto de compañía activa o desactiva conceptos solo para su empresa.
 
 **Trigger Map:** [Link to trigger map]()
 
@@ -10,7 +10,7 @@
 
 | # | Page | File | Status |
 |---|------|------|--------|
-| 01 | 01 Estado por empresa | [01-estado-por-empresa.md](01-estado-por-empresa/01-estado-por-empresa.md) | Complete |
+| — | (no pages yet) | — | — |
 
 ---
 

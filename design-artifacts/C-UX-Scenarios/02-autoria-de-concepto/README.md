@@ -1,6 +1,6 @@
 # Scenario 02: 02 Autoría de Concepto
 
-**Description:** El Administrador Global de Nómina crea y edita la definición canónica de un concepto con formulario guiado y disclosure progresivo por modo.
+**Description:** El administrador global crea y edita conceptos con un formulario dinámico consciente del modo y seguro frente a referencias.
 
 **Trigger Map:** [Link to trigger map]()
 
@@ -10,8 +10,7 @@
 
 | # | Page | File | Status |
 |---|------|------|--------|
-| 01 | 01 Nuevo concepto | [01-nuevo-concepto.md](01-nuevo-concepto/01-nuevo-concepto.md) | Complete |
-| 02 | 02 Editar concepto | [02-editar-concepto.md](02-editar-concepto/02-editar-concepto.md) | Complete |
+| — | (no pages yet) | — | — |
 
 ---
 
