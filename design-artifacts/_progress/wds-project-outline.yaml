@@ -1,0 +1,49 @@
+project_name: Dev
+methodology_version: wds-v6
+source: siesa-planning-bridge
+generated_date: "2026-07-13"
+
+phases:
+  1-product-brief: complete
+  2-trigger-map: complete
+  3-ux-scenarios: complete
+  4-ux-design: complete
+
+scope:
+  - "Maestro de Conceptos de Nómina — épicas 1-1..1-6"
+
+siesa_uikit_package: siesa-ui-kit
+
+personas:
+  - name: "Andrés el Administrador de Nómina"
+    archetype: "Global Payroll Administrator"
+    file: B-Trigger-Map/01-persona-andres-el-administrador-de-nomina.md
+  - name: "Camila con Contexto de Compañía"
+    archetype: "Company-context payroll user"
+    file: B-Trigger-Map/02-persona-camila-con-contexto-de-compania.md
+
+artifacts:
+  A-Product-Brief:
+    - product-brief.md
+    - visual-direction.md
+  B-Trigger-Map:
+    - trigger-map.md
+    - 01-persona-andres-el-administrador-de-nomina.md
+    - 02-persona-camila-con-contexto-de-compania.md
+    - feature-impact.md
+
+source_files:
+  - _bmad-output/planning-artifacts/product-brief-maestro-conceptos.md
+  - _bmad-output/planning-artifacts/PRD.md
+  - _bmad-output/planning-artifacts/ux-design-specification.md
+  - _bmad-output/planning-artifacts/architecture.md
+  - _bmad-output/planning-artifacts/epics.md
+
+artifacts_c_ux_scenarios:
+  - "C-UX-Scenarios/01-catalogo-de-conceptos/01-lista-de-conceptos/01-lista-de-conceptos.md"
+  - "C-UX-Scenarios/02-autoria-de-concepto/01-nuevo-concepto/01-nuevo-concepto.md"
+  - "C-UX-Scenarios/02-autoria-de-concepto/02-editar-concepto/02-editar-concepto.md"
+  - "C-UX-Scenarios/03-vinculo-por-compania/01-estado-por-empresa/01-estado-por-empresa.md"
+  - "proposal-index.md"
+
+next_action: "Phase 5 — handoff / iterar page-specs con feedback de diseño (validate --all = 0 errores)"

@@ -1,0 +1,268 @@
+/* Siesa Design System tokens — extracted from Maestro de conceptos - Siesa v5.html mockup */
+/* ============================================================
+   Siesa Design System — Tokens
+   ------------------------------------------------------------
+   The single source of truth for color, type, spacing, radius,
+   and shadow. Import once at the top of any HTML file:
+
+     <link rel="stylesheet" href="tokens.css">
+
+   All tokens are exposed as CSS custom properties on :root and
+   on [data-theme="dark"] for dark-mode mirrors.
+   ============================================================ */
+
+/* ---------- Fonts ---------- */
+/* Brand-supplied Bold lives at fonts/Inter_18pt-Bold.ttf (uploaded by user).
+   Light & Regular are the kit-shipped weights in fonts/Inter/. */
+@font-face {
+  font-family: 'Inter';
+  src: url("b3e2961b-a40d-4f78-ba43-56e635b81d91") format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url("11c4afb5-f38d-4b5e-bb9c-723ac47e516e") format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url("2bb49b1d-3c18-4db6-90ae-bbb9bc6f859d") format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ============================================================
+     COLOR — Brand
+     ------------------------------------------------------------
+     Primary is Siesa Blue. Secondary is the neutral ink scale
+     (used for text, surfaces, borders). Tertiary is a warm
+     supporting accent for dashboards and data viz.
+     ============================================================ */
+
+  /* Primary — Siesa Blue */
+  --primary-50:  #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;  /* Siesa wordmark blue */
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+  --primary-950: #172554;
+
+  /* Secondary — Neutral / Ink */
+  --secondary-50:  #f8fafc;
+  --secondary-100: #f1f5f9;
+  --secondary-200: #e2e8f0;
+  --secondary-300: #cbd5e1;
+  --secondary-400: #94a3b8;
+  --secondary-500: #64748b;
+  --secondary-600: #475569;
+  --secondary-700: #334155;
+  --secondary-800: #1e293b;
+  --secondary-900: #0f172a;
+  --secondary-950: #020617;
+
+  /* Tertiary — Warm accent (Amber) */
+  --tertiary-50:  #fffbeb;
+  --tertiary-100: #fef3c7;
+  --tertiary-200: #fde68a;
+  --tertiary-300: #fcd34d;
+  --tertiary-400: #fbbf24;
+  --tertiary-500: #f59e0b;
+  --tertiary-600: #d97706;
+  --tertiary-700: #b45309;
+  --tertiary-800: #92400e;
+  --tertiary-900: #78350f;
+  --tertiary-950: #451a03;
+
+  /* ---------- Semantic ---------- */
+  --success-50:  #f0fdf4;
+  --success-100: #dcfce7;
+  --success-500: #22c55e;
+  --success-600: #16a34a;
+  --success-700: #15803d;
+
+  --warning-50:  #fffbeb;
+  --warning-100: #fef3c7;
+  --warning-500: #f59e0b;
+  --warning-600: #d97706;
+  --warning-700: #b45309;
+
+  --danger-50:  #fef2f2;
+  --danger-100: #fee2e2;
+  --danger-500: #ef4444;
+  --danger-600: #dc2626;
+  --danger-700: #b91c1c;
+
+  --info-50:  #eff6ff;
+  --info-100: #dbeafe;
+  --info-500: #3b82f6;
+  --info-600: #2563eb;
+  --info-700: #1d4ed8;
+
+  /* ---------- Surface aliases (light theme) ---------- */
+  --surface-page:    var(--secondary-50);
+  --surface-card:    #ffffff;
+  --surface-sunken:  var(--secondary-100);
+  --surface-overlay: rgba(15, 23, 42, 0.55);
+
+  --text-primary:    var(--secondary-950);
+  --text-secondary:  var(--secondary-600);
+  --text-muted:      var(--secondary-500);
+  --text-inverse:    #ffffff;
+  --text-link:       var(--primary-600);
+
+  --border-subtle:   var(--secondary-200);
+  --border-default:  var(--secondary-300);
+  --border-strong:   var(--secondary-400);
+  --border-focus:    var(--primary-400);
+
+  /* ============================================================
+     TYPE
+     ------------------------------------------------------------
+     Family: Inter (loaded above). Three weights only — 300, 400, 700.
+     Scale is the Tailwind-compatible step ramp Siesa uses across
+     the kit. Line-heights are tuned for UI density (1.4–1.5 body,
+     1.1–1.25 display).
+     ============================================================ */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Weights */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-bold:    700;
+
+  /* Sizes */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-lg:   18px;
+  --text-xl:   20px;
+  --text-2xl:  24px;
+  --text-3xl:  30px;
+  --text-4xl:  36px;
+  --text-5xl:  48px;
+
+  /* Line heights */
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+
+  /* ============================================================
+     SPACING
+     ------------------------------------------------------------
+     4px base unit. Use --space-* tokens for padding, gap, and
+     margin. Avoid hard-coded pixel values.
+     ============================================================ */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+  /* ============================================================
+     RADIUS
+     ------------------------------------------------------------
+     Siesa is a soft, rounded system. Default for cards and
+     buttons is `md` (6px). Pills (`full`) for badges and tags.
+     ============================================================ */
+  --radius-none: 0;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  24px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     SHADOW
+     ------------------------------------------------------------
+     Elevation scale. `xs` and `sm` for resting cards; `md`/`lg`
+     for hover and lifted elements; `xl` for popovers and
+     modals; `2xl` for dialogs over the page.
+     ============================================================ */
+  --shadow-xs:  0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-sm:  0 1px 3px 0 rgb(15 23 42 / 0.08), 0 1px 2px -1px rgb(15 23 42 / 0.06);
+  --shadow-md:  0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg:  0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.06);
+  --shadow-xl:  0 20px 25px -5px rgb(15 23 42 / 0.10), 0 8px 10px -6px rgb(15 23 42 / 0.06);
+  --shadow-2xl: 0 25px 50px -12px rgb(15 23 42 / 0.20);
+  --shadow-inner: inset 0 2px 4px 0 rgb(15 23 42 / 0.05);
+
+  /* Brand-tinted shadow (use sparingly for hero CTAs) */
+  --shadow-primary: 0 10px 30px -10px rgb(37 99 235 / 0.45);
+
+  /* ============================================================
+     MOTION
+     ------------------------------------------------------------
+     Snappy by default. Use `--ease-standard` for everyday UI
+     and `--ease-spring` for playful, on-brand interactions.
+     ============================================================ */
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --duration-normal:  240ms;
+  --duration-slow:    360ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   DARK THEME
+   ------------------------------------------------------------
+   Apply with <html data-theme="dark"> or scope per-section.
+   ============================================================ */
+[data-theme="dark"] {
+  --surface-page:    var(--secondary-950);
+  --surface-card:    var(--secondary-900);
+  --surface-sunken:  #000000;
+  --surface-overlay: rgba(0, 0, 0, 0.7);
+
+  --text-primary:    var(--secondary-50);
+  --text-secondary:  var(--secondary-300);
+  --text-muted:      var(--secondary-400);
+  --text-inverse:    var(--secondary-950);
+  --text-link:       var(--primary-400);
+
+  --border-subtle:   var(--secondary-800);
+  --border-default:  var(--secondary-700);
+  --border-strong:   var(--secondary-600);
+  --border-focus:    var(--primary-500);
+}
+
+/* ============================================================
+   BASE — minimal, opt-in via class, NOT a global reset
+   ============================================================ */
+.ds-body {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
