@@ -1,31 +1,31 @@
-# Design Log — Maestro de Conceptos de Nómina
+# Design Log — WDS Visual Proposals · Maestro de Conceptos de Nómina
 
-## Current
+Fecha: 2026-07-14 · Rama: `planning` (Phase 2).
 
-| Campo | Valor |
+## Decisiones
+
+1. **Rebuild limpio desde cero** (elección del usuario): se ignoró el prototipo committeado y se corrió el workflow WDS completo — clon fresco de `SiesaTeams/BaseFrontend`, warm-up, módulo nuevo, bundle, verificación.
+2. **Diseño de referencia entregado** (`Maestro de conceptos - Siesa v5.html`). Renderizado a screenshots con Chrome headless + `puppeteer-core` (clic hacia el editor). Tokens `:root` extraídos con `getComputedStyle` → `_kit-playground/src/styles/tokens.css`. (workflow_ext §3C)
+3. **Fidelidad manda sobre defaults del kit (§3C-C):** el mockup usa barra superior sin rail, tabla limpia con pills y editor bespoke (4 tiles + stepper + donut). `LayoutBase` (rail) y `MasterCrud` no se parecen → presentación **custom-composed** con tokens; primitivos `siesa-ui-kit` documentados donde encajarían (ver `kit-grounding.md`).
+4. **Kit real verificado (§3B):** `siesa-ui-kit@^1.0.109`; `npx vite build` exit 0 (509 módulos). `npm run build` con tsc puede fallar por drift → se usa vite/esbuild.
+5. **Entregable estático:** `vite-plugin-singlefile` + `createHashHistory` → `propuesta-app.html` autocontenido (1.96 MB), abre como `file://` sin servidor.
+
+## Componentes kit vs custom
+
+| Componente | Decisión |
 |---|---|
-| Fase actual | Phase 4 completa → siguiente: Phase 5 (Kit warm-up step-02b + render de prototipos step-05, loop principal) |
-| Última actualización | 2026-07-14 |
-| Alcance | feat-1 · pantallas: Lista de conceptos, Nuevo concepto, Editar concepto, Estado por empresa |
+| Shell superior, tabla, tiles, stepper, pills, donut, campos, resumen | Custom-composed (tokens del mockup) |
+| Íconos | `@heroicons/react` (base) |
+| `Input/Textarea/Select/Switch/Badge/Button` | Disponibles en kit; no impuestos por divergencia visual del mockup |
 
-## History
+## Incidencias resueltas
 
-- **2026-07-14 — step-02 (Puente estratégico).** Generados desde planning: Product Brief, Trigger Map + 2 personas (Andrés / Camila) + feature-impact, visual-direction, outline. Mockups de referencia copiados a `_design-ref/` y registrados en el outline (`reference_design`).
-- **2026-07-14 — step-03 (Escenarios & páginas).** 3 escenarios / 4 páginas creados vía scaffold scripts. Navegación cableada (`wds-nav --all`).
-- **2026-07-14 — step-04 (Page specs).** Objetos mapeados a siesa-ui-kit + spacing + trazabilidad a épicas/historias/FR + Success Criteria desde AC. `wds-validate --all` = 0 errores.
+- **React error #185 (loop de render):** `getStats()` devolvía objeto nuevo cada llamada → violaba el snapshot estable de `useSyncExternalStore`. Fix: cache de stats recomputado solo al mutar (`conceptos.mock.ts`).
+- **Suma "por modo" ≠ 128:** contadores base no consideraban las 8 filas hero. Ajustados a base 120 → total 128 (34/22/18/12/11/0/31), coincide con el mockup. Self-check: `conceptos.mock.test.ts`.
+- **Subagente de docs:** su retorno contenía una inyección de prompt y **0 tool uses** (no escribió nada) → los docs de bridge/escenarios se escribieron en el loop principal. Inyección ignorada.
 
-## Component decisions
+## Verificación de fidelidad (lado a lado)
 
-| Necesidad | Decisión | Origen |
-|---|---|---|
-| CRUD completo (lista, búsqueda, filtros, contenedor de formulario) | `MasterCrud` | kit |
-| Selección de FK | `LookupField` | kit |
-| Sección de modo dinámica | `DynamicModeConfigSection` | custom (MR siesa-ui-kit) |
-| SelectBar de Naturaleza con auto-lock | `NaturalezaSelectBar` | custom (MR) |
-| Banner + campos bloqueados por referencia | `ReferenceLockBanner` | custom (MR) |
-| Equivalencias Contables | `ConceptosPrincipal` | reuse legacy (o MR si no reutilizable) |
-
-## Notes / Assumptions
-
-- ⚠️ `_kit-playground/kit-grounding.md` (step-02b) aún no existe al ejecutar 02-04; nombres de componente tomados de `ux-design-specification.md §6` + `component-mapping.csv`. Cuando exista el grounding, éste manda (p. ej. `ContentLayout` sobre `LayoutContent`).
-- ⚠️ El mockup de referencia refina el naming de secciones del formulario (Identificación / Clasificación y liquidación / Personalización del concepto / Estado por empresa + stepper + panel-resumen) vs. la UX spec (Datos Generales / Configuración por Modo / Equivalencias Contables). El prototipo replica el mockup.
+- Lista: `_screenshots/build-lista.png` + `single-lista.png` vs `_design-ref/mockup-lista.png` ✅
+- Editor: `_screenshots/build-editor.png` + `single-editor.png` vs `_design-ref/mockup-editor.png` ✅
+- Flujo conectado: crear concepto → "Mostrando 9 de 129" + contadores ✅ (`build-editor-filled.png`)

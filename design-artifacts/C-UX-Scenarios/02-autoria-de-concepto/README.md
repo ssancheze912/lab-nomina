@@ -1,21 +1,11 @@
-# Scenario 02: 02 Autoría de Concepto
+# Escenario 02 — Autoría de Concepto
 
-**Description:** El administrador global crea y edita conceptos con un formulario dinámico consciente del modo y seguro frente a referencias.
+**Job:** crear y editar la definición canónica de un concepto de forma gobernada y consciente del modo/naturaleza.
 
-**Trigger Map:** [Link to trigger map]()
+**Persona:** Andrés (administrador global).
 
----
+**Pantallas:**
+- [01 · Nuevo concepto](01-nuevo-concepto/01-nuevo-concepto.md) — `#/conceptos/nuevo`
+- [02 · Editar concepto](02-editar-concepto/02-editar-concepto.md) — `#/conceptos/$id`
 
-## Pages
-
-| # | Page | File | Status |
-|---|------|------|--------|
-| — | (no pages yet) | — | — |
-
----
-
-## Notes
-
-- Add pages with: `node src/scripts/wds-init-page.js --scenario "02 Autoría de Concepto" --page "01 Start"`
-- Update navigation after adding pages: `node src/scripts/wds-nav.js --scenario "02 Autoría de Concepto"`
-- Validate pages: `node src/scripts/wds-validate.js --scenario "02 Autoría de Concepto"`
+**AC relacionadas:** AC-E1-1.1 (crear), AC-E1-1.2 (`is_base_mode_0` calculado, oculto), AC-E1-1.3 (editar / cambiar estado).

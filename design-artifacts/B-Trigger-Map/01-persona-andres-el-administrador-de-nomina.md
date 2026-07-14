@@ -1,34 +1,26 @@
----
-type: wds-persona
-source: siesa-planning-bridge
-generated_date: "2026-07-14"
-source_files:
-  - _bmad-output/planning-artifacts/PRD.md
-  - _bmad-output/planning-artifacts/ux-design-specification.md
----
+# Persona — Andrés, el Administrador de Nómina (global)
 
-# Persona: Andrés el Administrador de Nómina
-
-**Arquetipo:** Administrador Global de Nómina (Global Payroll Administrator) — persona primaria.
-
-**Awareness stage:** Most Aware. Conoce el problema, el producto y la solución; opera el maestro a diario y sabe exactamente qué necesita del catálogo.
+**Rol:** Administrador global de Nómina del tenant. Tiene `payroll.concepts.create/update/update_global/…`.
 
 ## Contexto
 
-Opera a nivel de tenant, sin filtro de una sola compañía. Autora y mantiene el catálogo canónico de conceptos para todo el tenant. Posee `payroll.concepts.read` / `create` / `update` / `update_global` / `change_status`. Es responsable de que la semántica de cálculo sea correcta y consistente en todas las compañías.
+Andrés es responsable de que el catálogo de conceptos sea correcto para **todas** las compañías del tenant. Cada concepto que crea o edita repercute en cómo se liquidan salarios, primas, aportes y deducciones. Sabe que un `mode_code` mal puesto o una naturaleza equivocada produce pagos incorrectos y problemas de cumplimiento.
 
-## Driving Forces
+## Objetivos
 
-**Fuerzas positivas (deseos, aspiraciones):**
-- Autorar el catálogo una vez, de forma canónica, y que sea consistente para todo el tenant.
-- Un formulario que lo guíe por la configuración específica de cada modo y le impida combinaciones inválidas (naturaleza correcta por modo, agrupaciones obligatorias, unicidad).
-- Confianza de que editar un concepto no corromperá nómina en curso.
-- Control total y gobernado de los campos estructurales.
+- Crear conceptos nuevos rápido pero **sin errores** (código único, naturaleza y modo correctos).
+- Editar definiciones canónicas con trazabilidad y bajo permisos.
+- Nunca borrar: inactivar cuando algo deja de aplicar.
+- Entender de un vistazo el estado del catálogo (cuántos devengos/deducciones, por modo).
 
-**Fuerzas negativas (miedos, frustraciones):**
-- Corromper silenciosamente nómina activa al cambiar un campo crítico (p. ej. `mode_code`) de un concepto referenciado.
-- Perderse en una superficie de ~90 campos y ~28 modos sin guía.
-- Que las definiciones se dupliquen o deriven entre compañías y sea imposible reconciliarlas.
-- Configurar un concepto inválido que rompa el motor de liquidación o incumpla la norma.
+## Frustraciones
 
-[Source: PRD.md §Target Users; ux-design-specification.md §1.2]
+- Formularios genéricos que permiten combinaciones inválidas.
+- No saber cuántos campos obligatorios faltan ni si una sección quedó incompleta.
+- Perder el contexto del catálogo mientras configura un concepto complejo.
+
+## Cómo lo ayudan las propuestas
+
+- Editor **consciente del modo/naturaleza** con 4 obligatorios claros ("Obligatorios: X de 4") y botón Guardar deshabilitado hasta completarlos.
+- Stepper "SECCIONES" con estado Pendiente/Completo por sección.
+- Panel "Resumen del concepto" + "Conceptos existentes" (donut y por modo) siempre visible.

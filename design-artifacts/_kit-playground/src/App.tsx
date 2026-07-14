@@ -1,4 +1,4 @@
-import { createRouter, createHashHistory, RouterProvider } from '@tanstack/react-router'
+import { createRouter, RouterProvider, createHashHistory } from '@tanstack/react-router'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { queryClient } from '@/config/query-client'
@@ -6,11 +6,8 @@ import { ShellAuthProvider } from '@/providers/ShellAuthProvider'
 import { routeTree } from './routes/routeTree.gen'
 import type { ShellAuthContext } from '@/types/shell-contract'
 
-const router = createRouter({
-  routeTree,
-  // El bundle de un solo archivo se abre por file:// → hash routing.
-  history: import.meta.env.VITE_SINGLEFILE ? createHashHistory() : undefined,
-})
+// Hash history: el entregable estático (propuesta-app.html) se abre como file:// sin servidor.
+const router = createRouter({ routeTree, history: createHashHistory() })
 
 declare module '@tanstack/react-router' {
   interface Register {

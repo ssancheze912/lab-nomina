@@ -1,7 +1,7 @@
 import type { Naturaleza, Estado, ModoLiquidacion } from './concepto.enums'
 
 export interface Concepto {
-  id: string
+  id: number
   codigo: string
   nombre: string
   abreviatura?: string
@@ -9,12 +9,14 @@ export interface Concepto {
   naturaleza: Naturaleza
   modoLiquidacion: ModoLiquidacion
   estado: Estado
+  /** Si la sección "Personalización del concepto" es visible en el editor. */
+  personalizacionVisible: boolean
 }
 
-// Estadísticas del catálogo global (alimentan el resumen del editor).
-export interface CatalogoStats {
+export interface ConceptoStats {
   total: number
   devengos: number
   deducciones: number
-  porModo: { label: string; count: number }[]
+  /** Conteo por modo de liquidación, ordenado desc, para la tarjeta "Conceptos existentes". */
+  porModo: { modo: string; count: number }[]
 }

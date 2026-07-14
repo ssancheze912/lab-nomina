@@ -1,21 +1,10 @@
-# Scenario 03: 03 Vínculo por Compañía
+# Escenario 03 — Vínculo por Compañía
 
-**Description:** La usuaria con contexto de compañía activa o desactiva conceptos solo para su empresa.
+**Job:** activar/inactivar un concepto para una compañía específica sin bifurcar la definición global.
 
-**Trigger Map:** [Link to trigger map]()
+**Persona:** Camila (contexto de compañía).
 
----
+**Pantallas:**
+- [01 · Estado por empresa](01-estado-por-empresa/01-estado-por-empresa.md) — sección del editor
 
-## Pages
-
-| # | Page | File | Status |
-|---|------|------|--------|
-| — | (no pages yet) | — | — |
-
----
-
-## Notes
-
-- Add pages with: `node src/scripts/wds-init-page.js --scenario "03 Vínculo por Compañía" --page "01 Start"`
-- Update navigation after adding pages: `node src/scripts/wds-nav.js --scenario "03 Vínculo por Compañía"`
-- Validate pages: `node src/scripts/wds-validate.js --scenario "03 Vínculo por Compañía"`
+**Concepto clave:** el único campo `IsOverridable` es `IsActive`. `NULL` hereda el global; `true/false` es override de la compañía. Ver `product-brief` de planning y AC-E1-1.3.

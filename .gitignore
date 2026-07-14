@@ -6,6 +6,7 @@ apps/frontend/
 # Salidas de build del harness (el entregable es propuesta-app.html)
 design-artifacts/_kit-playground/dist/
 design-artifacts/_kit-playground/dist-single/
+design-artifacts/_kit-playground/dist-singlefile/
 design-artifacts/_kit-playground/test-results/
 design-artifacts/_kit-playground/*.tsbuildinfo
 .claude/commands/get-features/oauth-config.json

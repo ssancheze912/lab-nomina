@@ -1,32 +1,23 @@
----
-type: wds-persona
-source: siesa-planning-bridge
-generated_date: "2026-07-14"
-source_files:
-  - _bmad-output/planning-artifacts/PRD.md
-  - _bmad-output/planning-artifacts/ux-design-specification.md
----
+# Persona — Camila, con contexto de compañía
 
-# Persona: Camila con Contexto de Compañía
-
-**Arquetipo:** Usuaria de nómina con contexto de compañía (Company-context payroll user) — persona primaria.
-
-**Awareness stage:** Product Aware. Conoce el producto y sabe que puede controlar el estado por compañía; su foco es operativo (qué conceptos están activos para *su* compañía), no la definición global.
+**Rol:** Usuaria de Nómina a nivel de una compañía específica del tenant. No autora la definición global; decide **qué conceptos están activos** en su compañía.
 
 ## Contexto
 
-Opera dentro de una sola compañía. Ve la lista resuelta por el override `IsActive` de su compañía. Posee `payroll.concepts.read` / `assign`. No edita la definición estructural: su superficie de escritura es el toggle de estado resuelto para su compañía.
+Camila trabaja en una de las compañías del tenant. Comparte el catálogo global que mantiene Andrés, pero su compañía no usa exactamente el mismo subconjunto de conceptos que las demás. Necesita activar o inactivar conceptos **para su compañía** sin afectar a nadie más y sin bifurcar la definición.
 
-## Driving Forces
+## Objetivos
 
-**Fuerzas positivas (deseos, aspiraciones):**
-- Activar/desactivar conceptos para su compañía de forma precisa y sin fricción.
-- Ver de un vistazo el estado correcto por concepto para su compañía (override si existe, base global si no).
-- Distinguir claramente cuándo un estado viene de un override de su compañía vs. heredado del global.
+- Activar/inactivar conceptos por compañía (override `IsActive`).
+- Confiar en que la definición (naturaleza, modo, reglas) es la global canónica.
+- Ver claramente el estado (Activo/Inactivo) de cada concepto en su ámbito.
 
-**Fuerzas negativas (miedos, frustraciones):**
-- Creer que está editando la definición compartida cuando solo activa/desactiva para su compañía.
-- Afectar sin querer el estado de otra compañía o el global.
-- No saber si un concepto está activo por override propio o por herencia de la base.
+## Frustraciones
 
-[Source: PRD.md §Target Users; ux-design-specification.md §1.2, §4.7]
+- Modelos "todo o nada" que la obligarían a duplicar definiciones.
+- No distinguir si un estado es heredado del global o un override propio.
+
+## Cómo lo ayudan las propuestas
+
+- Sección **"Estado por empresa"** en el editor y pill de Estado en la lista (Activo azul / Inactivo gris).
+- El override por compañía se representa sobre el único campo overridable (`IsActive`), sin tocar los campos estructurales (que ella no puede editar). Ver `C-UX-Scenarios/03-vinculo-por-compania`.

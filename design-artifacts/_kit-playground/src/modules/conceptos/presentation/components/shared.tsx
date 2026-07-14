@@ -1,48 +1,64 @@
-import { Link } from '@tanstack/react-router'
+import { useSyncExternalStore, type ReactNode, type CSSProperties } from 'react'
+import { subscribeConceptos, getConceptos, getStats } from '@/lib/mock/conceptos.mock'
 import type { Naturaleza, Estado } from '../../domain/concepto.enums'
 
-type Crumb = { label: string; to?: string }
-
-export function Breadcrumb({ items }: { items: Crumb[] }) {
-  return (
-    <nav style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-3)' }}>
-      {items.map((c, i) => (
-        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          {c.to ? (
-            <Link to={c.to} style={{ color: 'var(--text-link)', textDecoration: 'none' }}>{c.label}</Link>
-          ) : (
-            <span style={{ color: 'var(--text-muted)' }}>{c.label}</span>
-          )}
-          {i < items.length - 1 && <span style={{ color: 'var(--text-muted)' }}>/</span>}
-        </span>
-      ))}
-    </nav>
-  )
+/* ---- store hooks ---- */
+export function useConceptos() {
+  return useSyncExternalStore(subscribeConceptos, getConceptos, getConceptos)
+}
+export function useConceptoStats() {
+  return useSyncExternalStore(subscribeConceptos, getStats, getStats)
 }
 
-export function Pill({ label, bg, color }: { label: string; bg: string; color: string }) {
+/* ---- pills / badges ---- */
+function Pill({ children, bg, color, style }: { children: ReactNode; bg: string; color: string; style?: CSSProperties }) {
   return (
     <span
       style={{
-        display: 'inline-flex', alignItems: 'center',
-        padding: '2px 10px', borderRadius: 'var(--radius-full)',
-        fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)',
-        background: bg, color,
+        display: 'inline-flex', alignItems: 'center', gap: 6,
+        padding: '3px 10px', borderRadius: 'var(--radius-full)',
+        fontSize: 'var(--text-xs)', fontWeight: 600, lineHeight: 1.2,
+        background: bg, color, whiteSpace: 'nowrap', ...style,
       }}
     >
-      {label}
+      {children}
     </span>
   )
 }
 
 export function NaturalezaPill({ value }: { value: Naturaleza }) {
   return value === 'Devengo'
-    ? <Pill label="Devengo" bg="var(--success-100)" color="var(--success-700)" />
-    : <Pill label="Deducción" bg="var(--danger-100)" color="var(--danger-700)" />
+    ? <Pill bg="var(--success-100)" color="var(--success-700)">Devengo</Pill>
+    : <Pill bg="var(--danger-100)" color="var(--danger-600)">Deducción</Pill>
 }
 
 export function EstadoPill({ value }: { value: Estado }) {
   return value === 'Activo'
-    ? <Pill label="Activo" bg="var(--primary-100)" color="var(--primary-700)" />
-    : <Pill label="Inactivo" bg="var(--secondary-200)" color="var(--secondary-600)" />
+    ? <Pill bg="var(--info-100)" color="var(--info-700)">Activo</Pill>
+    : <Pill bg="var(--secondary-100)" color="var(--secondary-500)">Inactivo</Pill>
+}
+
+export function AmbitoPill({ children = 'Catálogo global' }: { children?: ReactNode }) {
+  return <Pill bg="var(--primary-100)" color="var(--primary-700)">{children}</Pill>
+}
+
+export function PendienteBadge() {
+  return <Pill bg="var(--warning-100)" color="var(--warning-700)">Pendiente</Pill>
+}
+export function CompletoBadge() {
+  return <Pill bg="var(--success-100)" color="var(--success-700)">Completo</Pill>
+}
+
+/* ---- card genérica (superficie blanca con borde) ---- */
+export function Card({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  return (
+    <div
+      style={{
+        background: 'var(--surface-card)', border: '1px solid var(--border-subtle)',
+        borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-sm)', ...style,
+      }}
+    >
+      {children}
+    </div>
+  )
 }

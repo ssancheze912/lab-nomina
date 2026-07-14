@@ -1,21 +1,10 @@
-# Scenario 01: 01 Catálogo de Conceptos
+# Escenario 01 — Catálogo de Conceptos
 
-**Description:** El usuario explora y busca el catálogo global de conceptos de nómina con estado resuelto por compañía.
+**Job:** explorar y buscar el catálogo global de conceptos; punto de entrada a la autoría.
 
-**Trigger Map:** [Link to trigger map]()
+**Personas:** Andrés (administrador global), Camila (contexto de compañía).
 
----
+**Pantallas:**
+- [01 · Lista de conceptos](01-lista-de-conceptos/01-lista-de-conceptos.md) — `#/conceptos`
 
-## Pages
-
-| # | Page | File | Status |
-|---|------|------|--------|
-| — | (no pages yet) | — | — |
-
----
-
-## Notes
-
-- Add pages with: `node src/scripts/wds-init-page.js --scenario "01 Catálogo de Conceptos" --page "01 Start"`
-- Update navigation after adding pages: `node src/scripts/wds-nav.js --scenario "01 Catálogo de Conceptos"`
-- Validate pages: `node src/scripts/wds-validate.js --scenario "01 Catálogo de Conceptos"`
+**AC relacionadas:** AC-E1-1.1 (un concepto creado aparece en el catálogo).

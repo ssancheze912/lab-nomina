@@ -1,50 +1,27 @@
-# Kit Grounding — siesa-ui-kit
+# Kit Grounding — siesa-ui-kit (verificado en runtime)
 
-Verificación de la librería usada por el prototipo **Maestro de Conceptos de Nómina**.
-Fuente de verdad frente al catálogo `llms.txt`: **gana este grounding** (usa el export real).
+**Estado:** ✅ VERIFICADO EN RUNTIME. Clonado `SiesaTeams/BaseFrontend`, `npm install`, `vite build` exit 0 (509 módulos), render por Chrome headless.
 
-- **Paquete:** `siesa-ui-kit` · **Versión:** `1.0.109` (fijada por BaseFrontend)
-- **Import:** `import { X } from 'siesa-ui-kit'`. Estilos: `import 'siesa-ui-kit/styles.css'`.
-- **Build verificado:** `npx vite build` → exit 0 (507 módulos). `npm run dev` render OK en :3010.
+- **Paquete real:** `siesa-ui-kit@^1.0.109` (fijado por el `package.json` de BaseFrontend). Stack: Vite 6 · React 19 · TS · Tailwind v4 · TanStack Router (file-based) · TanStack Query · sonner.
+- **Estilos del kit:** `import 'siesa-ui-kit/styles.css'` (ya en `main.tsx`). Exports vía `dist/siesa-ui-kit.mjs`.
 
-## Inventario real (export de `dist/index.d.ts`)
-Componentes: Alert, Avatar, Badge, Button, Checkbox, ContactManager, DescriptionList, Divider,
-Dropdown, FileUploader, GenericEntities, Info, Input, **LayoutContent**, LookupField, MasterCrud,
-Navbar, NavigationRail, Notification, Pagination, Radio, Select, Switch, Table, Tabs, Textarea, Toast.
-Views: LayoutBase, ListView, LoginView, ProductsView, RecoverPasswordView, TableLayoutView.
+## Exports reales relevantes (de `dist/index.d.ts`)
 
-## Contratos de props clave (los que importan para este alcance)
-- **Button:** usa `type` (`default|outline|outline-solid|plain`), NO `variant`. Iconos `leftIcon`/`rightIcon`.
-- **Badge:** `label` requerido + `color` (paleta tailwind). NO `variant`/`status`.
-- **Input/Textarea:** `onChange(e: ChangeEvent)` **event-based**. `label`, `errorMessage`, `helperText`.
-- **Select/Tabs:** `onChange(value)` / `onChange(id)` **value-based**; `options`/`items` requeridos.
-- **Switch:** `checked` + `onChange(e)` (leer `e.target.checked`).
-- **LayoutBase:** `userDropdown` **requiere `avatar`**; `navigationItems[]`; render con rail lateral.
-- **MasterCrud<T>:** `service.getAll(params{page,limit,search})→{data,total}`; `fields[]` con `accessorKey/header/type/config`.
-- **LookupField:** server-driven, `fetcher(entity,req)→{data,page,pageSize}`, records con `Id` PascalCase.
+| Componente | Existe | Uso en este prototipo |
+|---|---|---|
+| `Button` | ✅ | Evaluado. Su azul por defecto es `#0e79fd`; el mockup usa `#2563eb` → se compuso botón a medida con tokens (fidelidad §3C). |
+| `Input`, `Textarea`, `Select`, `Switch` | ✅ | Primitivos disponibles. La vista es bespoke (labels en mayúsculas, bordes/estados propios del mockup) → campos compuestos a medida con tokens. |
+| `Badge` | ✅ | Pills de Naturaleza/Estado compuestas a medida para igualar exactamente los colores del mockup. |
+| `LayoutBase` | ✅ | Shell con **rail izquierdo** por defecto. El mockup NO tiene rail (solo barra superior) → shell superior a medida (`routes/_app.tsx`). |
+| `MasterCrud` | ✅ | Listado+CRUD data-driven, pero su toolbar/estética difieren del mockup (tabla limpia con pills). → tabla compuesta a medida. |
 
-## Tabla "asumido → real / no existe"
-| Asumido | Realidad |
-|---|---|
-| `Card` en el kit | **No existe** → compuesto custom con tokens del mockup. |
-| `ButtonGroup` | **No existe** → control custom. |
-| `ContentLayout` | Es **`LayoutContent`**. |
-| `Button` con `variant` | Usa `type` + `leftIcon`/`rightIcon`. |
-| `Badge` con `text`/`status` | Usa `label` + `color`. |
-| `Select/Tabs onChange(e)` | Value-based. |
-| `Input/Switch/Textarea onChange(value)` | Event-based. |
-| `RadioGroup` | No existe; componer con `name`. |
-| zod `required_error`/`invalid_type_error` | zod v4: usar `z.enum`, `.min(1,'msg')`. |
+## Decisión de fidelidad (workflow_ext §3C)
 
-## Decisiones de este prototipo (fidelidad al diseño de referencia manda — §3C)
-El diseño de referencia (`Maestro de conceptos - Siesa v5.html`) usa una **barra superior de app sin
-rail lateral**, tabla limpia con pills de color, y un editor con tiles de contexto + panel de resumen
-con donut. Esto **diverge del look por defecto** de `LayoutBase`/`MasterCrud`, así que:
+El usuario entregó un diseño de referencia (`Maestro de conceptos - Siesa v5.html`). Renderizado a screenshots (`_design-ref/`) y sus tokens `:root` extraídos con `getComputedStyle` → `src/styles/tokens.css`. Precedencia: **el diseño de referencia manda sobre los defaults del kit**. Los componentes de vista (`LayoutBase`, `MasterCrud`) imponen un look distinto al mockup, por lo que la presentación se **compone a medida** con los tokens de marca; los primitivos del kit quedan disponibles y documentados donde encajarían.
 
-- **Shell custom** (barra superior en `routes/_app.tsx`) en vez de `LayoutBase` (que impone rail).
-- **Tabla, tiles, donut, pills, resumen: compuestos a medida** con los tokens del mockup
-  (`src/styles/tokens.css`, copiados verbatim del `:root` del mockup).
-- **Primitivos nativos** (input/textarea styled con tokens) donde el kit no añade fidelidad.
-- Iconografía: `@heroicons/react` (ya en BaseFrontend).
+## Gotchas confirmados
 
-Registrado en el design log. Todo el texto de UI en español.
+- `npm run build` (con `tsc`) puede fallar por drift de tipos del base; **`npx vite build` (esbuild) compila limpio** — es el usado.
+- `routeTree.gen.ts` se autogenera por el plugin de TanStack en cada build; no editar a mano.
+- Entregable estático: `vite-plugin-singlefile` + **hash history** (`createHashHistory`) → `propuesta-app.html` autocontenido que abre como `file://` sin servidor.
+- `QueryClientProvider` ya provisto por `App.tsx` (`config/query-client.ts`).

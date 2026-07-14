@@ -5,93 +5,62 @@ export const Route = createFileRoute('/_app')({
   component: AppLayout,
 })
 
-// Marca Siesa (aprox. del logo azul del diseño de referencia).
-function SiesaLogo() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden>
-      <rect width="32" height="32" rx="7" fill="var(--primary-600)" />
-      <path
-        d="M22 9 L11 9 L11 15 L20 15 L20 17 L10 17 L10 23 L22 23 L22 17 L13 17 L13 15 L22 15 Z"
-        fill="#ffffff"
-      />
-    </svg>
-  )
-}
-
 function AppLayout() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--surface-page)' }}>
-      {/* Barra superior de la aplicación (sin rail lateral, según el diseño) */}
-      <header
-        style={{
-          height: 60,
-          background: 'var(--surface-card)',
-          borderBottom: '1px solid var(--border-subtle)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'var(--space-4)',
-          padding: '0 var(--space-6)',
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
-        }}
-      >
-        <button
-          aria-label="Menú"
-          style={{ border: 'none', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', padding: 4, display: 'flex' }}
-        >
-          <Bars3Icon width={22} height={22} />
-        </button>
-        <SiesaLogo />
-        <span style={{ fontWeight: 'var(--weight-bold)', fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
-          Nómina Business
-        </span>
-
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'center', maxWidth: 640, margin: '0 auto' }}>
-          <div style={{ position: 'relative', width: '100%', maxWidth: 460 }}>
-            <MagnifyingGlassIcon
-              width={18}
-              height={18}
-              style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
-            />
-            <input
-              placeholder="Buscar"
-              style={{
-                width: '100%',
-                height: 40,
-                borderRadius: 'var(--radius-lg)',
-                border: '1px solid var(--border-subtle)',
-                background: 'var(--secondary-50)',
-                padding: '0 var(--space-3) 0 38px',
-                fontSize: 'var(--text-sm)',
-                color: 'var(--text-primary)',
-                outline: 'none',
-              }}
-            />
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-          <div
-            style={{
-              width: 36, height: 36, borderRadius: 'var(--radius-full)',
-              background: 'var(--primary-100)', color: 'var(--primary-700)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontWeight: 'var(--weight-bold)', fontSize: 'var(--text-sm)',
-            }}
-          >
-            LG
-          </div>
-          <div style={{ lineHeight: 1.2 }}>
-            <div style={{ fontWeight: 'var(--weight-bold)', fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}>Laura Gómez</div>
-            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>Versión 3.1.0.13</div>
-          </div>
-        </div>
-      </header>
-
-      <main style={{ padding: 'var(--space-6)' }}>
-        <Outlet />
-      </main>
+      <TopBar />
+      <Outlet />
     </div>
+  )
+}
+
+function TopBar() {
+  return (
+    <header style={{
+      display: 'flex', alignItems: 'center', gap: 20, height: 64, padding: '0 24px',
+      background: 'var(--surface-card)', borderBottom: '1px solid var(--border-subtle)',
+      position: 'sticky', top: 0, zIndex: 20,
+    }}>
+      <button style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--text-secondary)' }} aria-label="Menú">
+        <Bars3Icon style={{ width: 22, height: 22 }} />
+      </button>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <SiesaMark />
+        <span style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--text-primary)' }}>Nómina Business</span>
+      </div>
+
+      {/* Búsqueda global */}
+      <div style={{ position: 'relative', flex: 1, maxWidth: 520, marginLeft: 24 }}>
+        <MagnifyingGlassIcon style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', width: 16, height: 16, color: 'var(--text-muted)' }} />
+        <input placeholder="Buscar" style={{
+          width: '100%', height: 40, padding: '0 14px 0 40px', fontSize: 'var(--text-sm)',
+          border: '1px solid var(--border-default)', borderRadius: 'var(--radius-lg)',
+          background: 'var(--surface-page)', color: 'var(--text-primary)', outline: 'none',
+        }} />
+      </div>
+
+      {/* Usuario */}
+      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{
+          display: 'grid', placeItems: 'center', width: 40, height: 40, borderRadius: 'var(--radius-full)',
+          background: 'var(--primary-100)', color: 'var(--primary-700)', fontWeight: 700, fontSize: 'var(--text-sm)',
+        }}>LG</div>
+        <div style={{ lineHeight: 1.25 }}>
+          <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--text-primary)' }}>Laura Gómez</div>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>Versión 3.1.0.13</div>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+/** Marca Siesa aproximada (dos formas angulares azules). */
+function SiesaMark() {
+  return (
+    <svg width="34" height="30" viewBox="0 0 34 30" fill="none" aria-label="Siesa">
+      <path d="M20 0 L34 0 L14 30 L0 30 Z" fill="var(--primary-600)" />
+      <path d="M20 0 L27 0 L17 15 L10 15 Z" fill="var(--primary-400)" />
+    </svg>
   )
 }
