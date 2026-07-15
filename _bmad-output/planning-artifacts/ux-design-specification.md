@@ -212,6 +212,7 @@ Rendered as a `Card` whose body swaps based on `mode_code`. The table below is t
 
 Company-context users do **not** edit the structural definition. Their write surface is the single **Estado** toggle resolved for their company:
 
+- **Company-context header — `PanelCompany` (siesa-ui-kit):** when the user operates in a company scope, the per-company surface (the assign list and the concept detail when scoped to a company) is headed by the **`PanelCompany`** component — a horizontal panel, split into 5 sections, that shows the *compañía en curso* (`companyName`, `companyId`/NIT) plus relevant context `fields` (`{ label, value, icon, isDocument? }`, e.g. centro de operación, documento). It makes the active company unmistakable, so a user never confuses a company activation toggle with a global structural edit (PRD G2). Use it **as-is** instead of composing a custom company banner. Fed from the resolved company context (`MasterCrud` `activeByCompany`). ⚠️ Verify at kit warm-up: `PanelCompany` is catalog-documented (`https://siesa-ui-kit.pages.dev/llms/siesa-ui-kit-panelcompany.txt`) but was **not** exported by the pinned `siesa-ui-kit@1.0.109`; the WDS harness must confirm/upgrade to a version that exports it (grounding wins per §3B).
 - In the list, the Estado `Switch`/action per row toggles activation for the selected company, writing `concepts_overrides(concepts_id, company_id, is_active)`. Activating (AC-013) / deactivating (AC-014) affects only that company.
 - `MasterCrud` extra `actions` provide "Activar para mi empresa" / "Desactivar para mi empresa" per row.
 - The override indicator (Section 3.1) distinguishes overridden rows from inherited ones. A `NULL` override inherits the global base (PRD FR20).
@@ -251,6 +252,7 @@ Decision protocol applied: **siesa-ui-kit FIRST (P1) → design system / shadcn 
 | Need | siesa-ui-kit component | Notes |
 |---|---|---|
 | App shell (rail + top bar + content) | **`LayoutBase`** / `LayoutContent` / `NavigationRail`(+`Item`/`Panel`/`Group`) | Protected `_app` layout host |
+| Company-context header (compañía en curso) | **`PanelCompany`** | Horizontal panel (5 sections): `companyName`, `companyId`/NIT + context `fields[{label,value,icon,isDocument?}]`. Heads the per-company assign/override surface (§4.7). Use **as-is** — do NOT compose a custom company banner. ⚠️ Not in `siesa-ui-kit@1.0.109`; verify/upgrade at kit warm-up. |
 | Full CRUD (list, search, filters, pagination, form container, multi-company) | **`MasterCrud`** | `navigationType: 'page'`, `activeByCompany: true`, `companyRequired: false`, `formColumns: 2`, `allowDelete: false` (lifecycle is Activo/Inactivo, no hard delete). See dedicated `MasterCrud` skill for backend service contract. |
 | Pattern-based sectioned form layout | **`MasterPatternView`** (Full Page mode) | Hosts Datos Generales / Configuración por Modo / Equivalencias sections |
 | FK entity selectors | **`LookupField`** | All `(FK)` fields; `type: 'lookup'`, fed by auto-exposed `Search` endpoint |

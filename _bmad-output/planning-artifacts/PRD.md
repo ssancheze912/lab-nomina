@@ -129,6 +129,8 @@ Key pain points:
 - FR19: A user with `payroll.concepts.assign` can deactivate a concept for a specific company, creating/updating the `concepts_overrides` row with `is_active = false`, without affecting other companies. (AC-014)
 - FR20: A `NULL` override value inherits the global base `IsActive`; a non-null value is the company-specific override.
 
+> **UX / component note (per-company surface):** The per-company activation surface is headed by the siesa-ui-kit **`PanelCompany`** component — a horizontal 5-section panel showing the *compañía en curso* (name, NIT, and context fields such as centro de operación). It makes the active company unmistakable so the user never confuses a company activation toggle with a global structural edit (Goal G2). Used **as-is** (no custom company banner). See UX spec §4.7 / §6.1 and epic Story 1-5.07. ⚠️ `PanelCompany` is catalog-documented but not exported by `siesa-ui-kit@1.0.109`; the kit warm-up must verify/upgrade before use.
+
 ### Discovery & Presentation
 
 - FR21: A user with `payroll.concepts.read` can view the concept list showing `code`, `name`, `nature_type`, `mode_code`, `abbreviation`, and `is_active` (with an override indicator), ordered by `code` ascending.
@@ -186,7 +188,7 @@ FEATURE_CODE_JIRA=PENDING:maestro-conceptos
 - **Epic 2 — Business-Rule Validation Engine.** Uniqueness (`uk_concepts_code`, `uk_concepts_unique_mode`), nature↔mode restrictions, mode-3 mandatory grouping, intra-mode uniqueness (modes 6/16/60), mode-7 proportional consistency, non-negative decimals. (FR5–FR14, AC-002 … AC-009, AC-016, AC-017, AC-018)
 - **Epic 3 — Reference-Safe Editing.** Watched-field guard, validation across the ~35 configured reference entities, specific reference errors, free non-critical edits. (FR15–FR17, AC-010, AC-011, AC-012)
 - **Epic 4 — Per-Company Overrides.** `ConceptsOverridesEntity` / `concepts_overrides`, assign/unassign flows, override-then-base resolution, company-filtered list. (FR18–FR20, FR22, AC-013, AC-014, AC-015)
-- **Epic 5 — Dynamic Form, List & Lookups.** "Datos Generales" + mode-aware "Configuración por Modo" + "Equivalencias Contables" (`ConceptosPrincipal`), list/search/filters, `LookupField` FK selection, specialized attachments component. (FR21, FR23–FR26)
+- **Epic 5 — Dynamic Form, List & Lookups.** "Datos Generales" + mode-aware "Configuración por Modo" + "Equivalencias Contables" (`ConceptosPrincipal`), list/search/filters, `PanelCompany` company-context header on the per-company surface, `LookupField` FK selection, specialized attachments component. (FR21–FR26)
 - **Epic 6 — Projection Sync & Events.** Publish `payroll.concept.created` / `payroll.concept.updated`, keep `concepts_prj` synchronized in `payment-payroll`. (FR27, NFR9)
 
 ---

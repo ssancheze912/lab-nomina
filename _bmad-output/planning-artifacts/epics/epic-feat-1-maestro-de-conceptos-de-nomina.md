@@ -361,7 +361,7 @@ So that I see the correct active/inactive status per concept.
 
 ### Epic 1-5: Dynamic Form, List & Lookups (siesa-ui-kit)
 
-Deliver the guided authoring UI on the mandatory corporate stack (Vite + TanStack Router + siesa-ui-kit; Next.js prohibited): the `MasterCrud`-driven list with search/filters and override indicator, the mode-aware dynamic form ("Datos Generales" always visible + dynamic "Configuración por Modo"), `LookupField` FK selectors fed by the auto-exposed `Search` endpoint, the "Equivalencias Contables" panel, and the attachments component. `is_base_mode_0` is never rendered.
+Deliver the guided authoring UI on the mandatory corporate stack (Vite + TanStack Router + siesa-ui-kit; Next.js prohibited): the `MasterCrud`-driven list with search/filters and override indicator, the **`PanelCompany` company-context header** on the per-company surface, the mode-aware dynamic form ("Datos Generales" always visible + dynamic "Configuración por Modo"), `LookupField` FK selectors fed by the auto-exposed `Search` endpoint, the "Equivalencias Contables" panel, and the attachments component. `is_base_mode_0` is never rendered.
 
 #### Acceptance Criteria (QA Validation)
 
@@ -369,8 +369,9 @@ Deliver the guided authoring UI on the mandatory corporate stack (Vite + TanStac
 - [ ] **AC-E1-5.2:** When creating or editing a concept, the form always shows "Datos Generales", and the "Configuración por Modo" section shows only the fields relevant to the selected mode and nature, updating immediately when either changes.
 - [ ] **AC-E1-5.3:** A user can select foreign-key fields (concept groupings and related concepts) through a searchable lookup, and can attach files through the dedicated attachments component.
 - [ ] **AC-E1-5.4:** A user can configure accounting accounts and accrual equivalences in a separate "Equivalencias Contables" panel, and the internal base-mode indicator is never shown in the form.
+- [ ] **AC-E1-5.5:** When a company-context user operates in a company scope, the per-company surface displays a company-context header (siesa-ui-kit `PanelCompany`) showing the current company (name, NIT, and context fields), making the active company unmistakable before any activation toggle.
 
-**FRs covered:** FR21, FR23, FR24, FR25, FR26
+**FRs covered:** FR21, FR22, FR23, FR24, FR25, FR26
 
 #### Story 1-5.01: MasterCrud list view with override indicator
 
@@ -459,6 +460,22 @@ So that supporting documents are managed correctly (not through a lookup).
 **Then** it uses the specialized attachments component (`FileUploader` / `FileUploaderGallery`), NOT `LookupField`. [FR26]
 
 **Technical notes:** siesa-ui-kit attachments per §4.9. Supports FR26.
+
+#### Story 1-5.07: Company-context header (`PanelCompany`)
+
+As a company-context payroll user,
+I want the per-company surface headed by a panel that shows my current company,
+So that I always know which company's activation I am changing and never confuse it with a global edit.
+
+**Acceptance Criteria:**
+
+**Given** a user with `payroll.concepts.assign` operating in a company scope,
+**When** they open the concept list / per-company assign surface,
+**Then** a company-context header renders using the siesa-ui-kit **`PanelCompany`** component, showing the current company (`companyName`, `companyId`/NIT) and relevant context `fields` (`{ label, value, icon, isDocument? }`, e.g. centro de operación), split into its 5 sections. [FR22, PRD G2; UX §4.7]
+**And** the panel is fed from the resolved company context (`MasterCrud` `activeByCompany`); the Global Payroll Administrator in "Global" scope does not require it.
+**And** the component is used **as-is** — no custom company banner is composed.
+
+**Technical notes:** `PanelCompany` (siesa-ui-kit), used as-is per UX §4.7 / Component Strategy §6.1. ⚠️ Not exported by the pinned `siesa-ui-kit@1.0.109` (catalog-documented only); the WDS/impl harness must verify or upgrade to a version that exports it before wiring — grounding wins. Supports FR22.
 
 ---
 
