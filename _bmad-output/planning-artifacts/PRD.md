@@ -4,12 +4,16 @@ project_name: Siesa-Agents
 type: prd
 status: draft
 created: "2026-07-13"
-updated: "2026-07-13"
+updated: "2026-07-15"
 document_language: English
 mode: "Documentación base (autonomous)"
+runs:
+  - "2026-07-13 — initial autonomous generation from product-brief + conceptos-input-specs"
+  - "2026-07-15 — re-run (create-prd, Documentación base) to integrate siesa-ui-kit PanelCompany on the per-company surface (FR28)"
 sources:
   - "product-brief-maestro-conceptos.md"
   - "conceptos-input-specs.md"
+  - "ux-design-specification.md"
 stepsCompleted:
   - step-02c-executive-summary
   - step-03-success
@@ -83,6 +87,7 @@ Key pain points:
 - Dynamic, mode-driven configuration form: always-visible "Datos Generales" + mode-specific "Configuración por Modo" (covering modes 0, 3, 5, 6, 7, 8, 9, 10, 13, 14, 16, 19, 20, 51, 55, 60, 99).
 - Accounting equivalences panel ("Equivalencias Contables") via the `ConceptosPrincipal` component.
 - List view with company-resolved status + override indicator; search/filters on `code`/`name`/`abbreviation`, `nature_type`, `mode_code`, `is_active`.
+- Company-context header on the per-company surface via the siesa-ui-kit `PanelCompany` component (FR28).
 - Calculated `is_base_mode_0` (hidden in UI); all business-rule validations in Create/Update handlers.
 - RBAC: `read`, `create`, `update`, `update_global`, `change_status`, `assign` under `payroll.concepts.*`.
 - `Search` endpoint (auto-exposed by MasterPattern) + `LookupField` integration for FK fields; attachments via the specialized attachments component.
@@ -129,7 +134,9 @@ Key pain points:
 - FR19: A user with `payroll.concepts.assign` can deactivate a concept for a specific company, creating/updating the `concepts_overrides` row with `is_active = false`, without affecting other companies. (AC-014)
 - FR20: A `NULL` override value inherits the global base `IsActive`; a non-null value is the company-specific override.
 
-> **UX / component note (per-company surface):** The per-company activation surface is headed by the siesa-ui-kit **`PanelCompany`** component — a horizontal 5-section panel showing the *compañía en curso* (name, NIT, and context fields such as centro de operación). It makes the active company unmistakable so the user never confuses a company activation toggle with a global structural edit (Goal G2). Used **as-is** (no custom company banner). See UX spec §4.7 / §6.1 and epic Story 1-5.07. ⚠️ `PanelCompany` is catalog-documented but not exported by `siesa-ui-kit@1.0.109`; the kit warm-up must verify/upgrade before use.
+- FR28: When a company-context user (`payroll.concepts.assign`) operates in a company scope, the concept list and per-company assign surface present a **company-context header** using the siesa-ui-kit **`PanelCompany`** component — a horizontal 5-section panel showing the *compañía en curso* (`companyName`, `companyId`/NIT, and context `fields` such as centro de operación / documento). This makes the active company unmistakable so a user never confuses a company activation toggle with a global structural edit. The component is used **as-is** (no custom company banner). (Supports FR22, Goal G2)
+
+> **Component note (FR28):** `PanelCompany` is catalog-documented (`https://siesa-ui-kit.pages.dev/llms/siesa-ui-kit-panelcompany.txt`) but was **not** exported by the pinned `siesa-ui-kit@1.0.109`; the kit warm-up (WDS / implementation) must verify or upgrade to a version that exports it before wiring — grounding wins. See UX spec §4.7 / §6.1 and epic Story 1-5.07.
 
 ### Discovery & Presentation
 
@@ -188,7 +195,7 @@ FEATURE_CODE_JIRA=PENDING:maestro-conceptos
 - **Epic 2 — Business-Rule Validation Engine.** Uniqueness (`uk_concepts_code`, `uk_concepts_unique_mode`), nature↔mode restrictions, mode-3 mandatory grouping, intra-mode uniqueness (modes 6/16/60), mode-7 proportional consistency, non-negative decimals. (FR5–FR14, AC-002 … AC-009, AC-016, AC-017, AC-018)
 - **Epic 3 — Reference-Safe Editing.** Watched-field guard, validation across the ~35 configured reference entities, specific reference errors, free non-critical edits. (FR15–FR17, AC-010, AC-011, AC-012)
 - **Epic 4 — Per-Company Overrides.** `ConceptsOverridesEntity` / `concepts_overrides`, assign/unassign flows, override-then-base resolution, company-filtered list. (FR18–FR20, FR22, AC-013, AC-014, AC-015)
-- **Epic 5 — Dynamic Form, List & Lookups.** "Datos Generales" + mode-aware "Configuración por Modo" + "Equivalencias Contables" (`ConceptosPrincipal`), list/search/filters, `PanelCompany` company-context header on the per-company surface, `LookupField` FK selection, specialized attachments component. (FR21–FR26)
+- **Epic 5 — Dynamic Form, List & Lookups.** "Datos Generales" + mode-aware "Configuración por Modo" + "Equivalencias Contables" (`ConceptosPrincipal`), list/search/filters, `PanelCompany` company-context header on the per-company surface, `LookupField` FK selection, specialized attachments component. (FR21–FR26, FR28)
 - **Epic 6 — Projection Sync & Events.** Publish `payroll.concept.created` / `payroll.concept.updated`, keep `concepts_prj` synchronized in `payment-payroll`. (FR27, NFR9)
 
 ---
@@ -198,6 +205,7 @@ FEATURE_CODE_JIRA=PENDING:maestro-conceptos
 - The `concepts_prj` projection and the projected entities (`companies_prj`, `users_prj` / `UserPrj`) already exist per `entidades-proyectadas.md` v1.5; this feature consumes them and publishes sync events but does not author them.
 - The ~35 reference entities checked for reference safety are already configured/enumerated elsewhere; this PRD references them by count and by the representative example `E77542_ParametrosNomina` (`RowidCptoRgoNoct`).
 - The `ConceptosPrincipal` accounting-equivalences component is available (legacy-equivalent) for reuse.
+- The siesa-ui-kit `PanelCompany` component (FR28) is catalog-documented but not present in `siesa-ui-kit@1.0.109`; a version that exports it is assumed available at implementation/WDS warm-up (otherwise the harness upgrades the kit or, as a last resort, composes an equivalent — grounding decision).
 - MasterPattern auto-exposes the `Search` endpoint via `Siesa.BusinessUtilities.LookupFieldQueryBuilder`; no manual `Search` implementation is required.
 - Colombian payroll domain semantics apply to enum descriptions; numeric enum values are authoritative over labels.
 
