@@ -3,12 +3,14 @@ import { useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeftIcon, DocumentTextIcon, AdjustmentsHorizontalIcon, CurrencyDollarIcon, HashtagIcon,
   ClockIcon, CheckIcon, EyeSlashIcon, ChevronUpIcon, ChevronDownIcon, XMarkIcon, CheckCircleIcon,
+  BuildingOffice2Icon, MapPinIcon,
 } from '@heroicons/react/20/solid'
+import { PanelCompany } from 'siesa-ui-kit'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { Card, AmbitoPill, NaturalezaPill, PendienteBadge, CompletoBadge, useConceptoStats } from '../components/shared'
 import { Donut } from '../components/Donut'
 import { NATURALEZAS, MODOS_LIQUIDACION, type Naturaleza, type ModoLiquidacion, type Estado } from '../../domain/concepto.enums'
-import { createConcepto, updateConcepto, getConcepto } from '@/lib/mock/conceptos.mock'
+import { createConcepto, updateConcepto, getConcepto, COMPANIA_EN_CURSO } from '@/lib/mock/conceptos.mock'
 
 interface Props { conceptoId?: number }
 
@@ -52,6 +54,21 @@ export function ConceptoEditorPage({ conceptoId }: Props) {
         { label: 'Nómina' }, { label: 'Maestros' }, { label: 'Conceptos', to: '/conceptos' },
         { label: isEdit ? nombre || 'Editar concepto' : 'Nuevo concepto', current: true },
       ]} />
+
+      {/* Encabezado de compañía en curso — siesa-ui-kit PanelCompany (FR28 · Story 1-5.07 · AC-E1-5.5).
+          El concepto se define en el catálogo global, pero la autoría ocurre dentro del contexto de la
+          compañía en curso; el panel lo hace inconfundible antes de definir el estado por empresa. */}
+      <div style={{ marginTop: 12 }}>
+        <PanelCompany
+          companyName={COMPANIA_EN_CURSO.companyName}
+          companyId={COMPANIA_EN_CURSO.companyId}
+          fields={[
+            { label: 'Centro de operación', value: COMPANIA_EN_CURSO.centroOperacion, icon: <BuildingOffice2Icon style={{ width: 18, height: 18 }} /> },
+            { label: 'Sucursal', value: COMPANIA_EN_CURSO.sucursal, icon: <MapPinIcon style={{ width: 18, height: 18 }} /> },
+            { label: 'Documento de contexto', value: COMPANIA_EN_CURSO.documento, icon: <DocumentTextIcon style={{ width: 18, height: 18 }} />, isDocument: true },
+          ]}
+        />
+      </div>
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 12, marginBottom: 20 }}>

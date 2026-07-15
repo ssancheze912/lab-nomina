@@ -1,13 +1,13 @@
 # Propuestas Visuales WDS — Índice de Escenarios
 
-Maestro de Conceptos de Nómina · Epic 1-1 (Concept CRUD & Global Master Foundation).
+Maestro de Conceptos de Nómina · Epics 1-1 (Concept CRUD), 1-4 (overrides por empresa) y 1-5 (form/list/lookups siesa-ui-kit, incl. FR28 PanelCompany).
 Prototipo navegable en `_kit-playground/` · entregable estático `propuesta-app.html`.
 
 | # | Escenario | Pantallas | Ruta (hash) | AC cubiertas |
 |---|---|---|---|---|
-| 01 | [Catálogo de conceptos](01-catalogo-de-conceptos/README.md) | Lista de conceptos | `#/conceptos` | AC-E1-1.1 (visibilidad) |
-| 02 | [Autoría de concepto](02-autoria-de-concepto/README.md) | Nuevo · Editar | `#/conceptos/nuevo`, `#/conceptos/$id` | AC-E1-1.1, .2, .3 |
-| 03 | [Vínculo por compañía](03-vinculo-por-compania/README.md) | Estado por empresa | sección del editor | AC-E1-1.3 (activar/inactivar), override `IsActive` |
+| 01 | [Catálogo de conceptos](01-catalogo-de-conceptos/README.md) | Lista de conceptos | `#/conceptos` | AC-E1-1.1 (visibilidad), AC-E1-5.1 |
+| 02 | [Autoría de concepto](02-autoria-de-concepto/README.md) | Nuevo · Editar (encabezados por **PanelCompany**) | `#/conceptos/nuevo`, `#/conceptos/$id` | AC-E1-1.1, .2, .3, AC-E1-5.2, **AC-E1-5.5** |
+| 03 | [Vínculo por compañía](03-vinculo-por-compania/README.md) | Estado por empresa (superficie propia) | `#/conceptos/empresa` | AC-E1-1.3, **AC-E1-5.5** (PanelCompany), override `IsActive` (Epic 1-4) |
 
 ## Verificación de fidelidad
 

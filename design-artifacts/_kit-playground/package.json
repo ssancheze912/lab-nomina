@@ -23,7 +23,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.0.0",
-    "siesa-ui-kit": "^1.0.109",
+    "siesa-ui-kit": "^1.0.263",
     "single-spa-react": "^6.0.2",
     "sonner": "^2.0.0",
     "tailwind-merge": "^3.4.0",

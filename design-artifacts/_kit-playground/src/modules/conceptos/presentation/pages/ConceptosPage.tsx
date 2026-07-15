@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/react/20/solid'
+import { MagnifyingGlassIcon, PlusIcon, BuildingOffice2Icon } from '@heroicons/react/20/solid'
 import { useConceptos, useConceptoStats, NaturalezaPill, EstadoPill, AmbitoPill, Card } from '../components/shared'
 import { Breadcrumb } from '../components/Breadcrumb'
 
@@ -42,6 +42,9 @@ export function ConceptosPage() {
         </h1>
         <AmbitoPill>{`Catálogo global · ${stats.total}`}</AmbitoPill>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button onClick={() => navigate({ to: '/conceptos/empresa' })} style={ghostBtn} title="Ver y activar conceptos para la compañía en curso">
+            <BuildingOffice2Icon style={{ width: 16, height: 16 }} /> Estado por empresa
+          </button>
           <SearchBox value={q} onChange={setQ} />
           <button onClick={() => navigate({ to: '/conceptos/nuevo' })} style={primaryBtn}>
             <PlusIcon style={{ width: 16, height: 16 }} /> Crear concepto
@@ -104,4 +107,9 @@ const primaryBtn: React.CSSProperties = {
   background: 'var(--primary-600)', color: 'var(--text-inverse)', border: 'none',
   borderRadius: 'var(--radius-lg)', fontSize: 'var(--text-sm)', fontWeight: 600,
   cursor: 'pointer', boxShadow: 'var(--shadow-primary)', whiteSpace: 'nowrap',
+}
+const ghostBtn: React.CSSProperties = {
+  display: 'inline-flex', alignItems: 'center', gap: 8, height: 40, padding: '0 14px',
+  background: 'var(--surface-card)', color: 'var(--text-secondary)', border: '1px solid var(--border-default)',
+  borderRadius: 'var(--radius-lg)', fontSize: 'var(--text-sm)', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
 }

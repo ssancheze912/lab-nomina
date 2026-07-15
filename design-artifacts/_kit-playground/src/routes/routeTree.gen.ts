@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './_app'
 import { Route as AppIndexRouteImport } from './_app/index'
 import { Route as AppConceptosIndexRouteImport } from './_app/conceptos.index'
 import { Route as AppConceptosNuevoRouteImport } from './_app/conceptos.nuevo'
+import { Route as AppConceptosEmpresaRouteImport } from './_app/conceptos.empresa'
 import { Route as AppConceptosIdRouteImport } from './_app/conceptos.$id'
 
 const AppRoute = AppRouteImport.update({
@@ -34,6 +35,11 @@ const AppConceptosNuevoRoute = AppConceptosNuevoRouteImport.update({
   path: '/conceptos/nuevo',
   getParentRoute: () => AppRoute,
 } as any)
+const AppConceptosEmpresaRoute = AppConceptosEmpresaRouteImport.update({
+  id: '/conceptos/empresa',
+  path: '/conceptos/empresa',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppConceptosIdRoute = AppConceptosIdRouteImport.update({
   id: '/conceptos/$id',
   path: '/conceptos/$id',
@@ -43,12 +49,14 @@ const AppConceptosIdRoute = AppConceptosIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/conceptos/$id': typeof AppConceptosIdRoute
+  '/conceptos/empresa': typeof AppConceptosEmpresaRoute
   '/conceptos/nuevo': typeof AppConceptosNuevoRoute
   '/conceptos/': typeof AppConceptosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/conceptos/$id': typeof AppConceptosIdRoute
+  '/conceptos/empresa': typeof AppConceptosEmpresaRoute
   '/conceptos/nuevo': typeof AppConceptosNuevoRoute
   '/conceptos': typeof AppConceptosIndexRoute
 }
@@ -57,19 +65,31 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/conceptos/$id': typeof AppConceptosIdRoute
+  '/_app/conceptos/empresa': typeof AppConceptosEmpresaRoute
   '/_app/conceptos/nuevo': typeof AppConceptosNuevoRoute
   '/_app/conceptos/': typeof AppConceptosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/conceptos/$id' | '/conceptos/nuevo' | '/conceptos/'
+  fullPaths:
+    | '/'
+    | '/conceptos/$id'
+    | '/conceptos/empresa'
+    | '/conceptos/nuevo'
+    | '/conceptos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/conceptos/$id' | '/conceptos/nuevo' | '/conceptos'
+  to:
+    | '/'
+    | '/conceptos/$id'
+    | '/conceptos/empresa'
+    | '/conceptos/nuevo'
+    | '/conceptos'
   id:
     | '__root__'
     | '/_app'
     | '/_app/'
     | '/_app/conceptos/$id'
+    | '/_app/conceptos/empresa'
     | '/_app/conceptos/nuevo'
     | '/_app/conceptos/'
   fileRoutesById: FileRoutesById
@@ -108,6 +128,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConceptosNuevoRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/conceptos/empresa': {
+      id: '/_app/conceptos/empresa'
+      path: '/conceptos/empresa'
+      fullPath: '/conceptos/empresa'
+      preLoaderRoute: typeof AppConceptosEmpresaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/conceptos/$id': {
       id: '/_app/conceptos/$id'
       path: '/conceptos/$id'
@@ -121,6 +148,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppConceptosIdRoute: typeof AppConceptosIdRoute
+  AppConceptosEmpresaRoute: typeof AppConceptosEmpresaRoute
   AppConceptosNuevoRoute: typeof AppConceptosNuevoRoute
   AppConceptosIndexRoute: typeof AppConceptosIndexRoute
 }
@@ -128,6 +156,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppConceptosIdRoute: AppConceptosIdRoute,
+  AppConceptosEmpresaRoute: AppConceptosEmpresaRoute,
   AppConceptosNuevoRoute: AppConceptosNuevoRoute,
   AppConceptosIndexRoute: AppConceptosIndexRoute,
 }

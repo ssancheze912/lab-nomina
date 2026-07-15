@@ -9,6 +9,7 @@ Autorar un concepto nuevo con feedback en vivo, consciente del modo y la natural
 
 ## Layout
 
+- **Encabezado de compañía en curso — `siesa-ui-kit` `PanelCompany`** (as-is): compañía, NIT y campos de contexto (centro de operación, sucursal, documento). La autoría ocurre dentro del contexto de la compañía; el panel lo hace inconfundible antes de definir el estado por empresa (FR28 · Story 1-5.07 · AC-E1-5.5; UX §4.7 "detalle del concepto en scope de compañía").
 - **Breadcrumb** + flecha volver + título "Nuevo concepto de nómina" + pill "Catálogo global".
 - **Acciones (derecha):** "Obligatorios: X de 4" · botón "Descartar" · botón "Guardar concepto" (deshabilitado hasta X=4).
 - **4 tiles de contexto:** Catálogo (Global · Todas las empresas, activo azul) · Modo de liquidación · Naturaleza · Código. Reflejan el estado en vivo.
@@ -26,6 +27,7 @@ Autorar un concepto nuevo con feedback en vivo, consciente del modo y la natural
 
 | Elemento | Origen |
 |---|---|
+| **Encabezado de compañía en curso** | **`siesa-ui-kit` `PanelCompany`** (as-is, kit `@1.0.263`) — FR28 / AC-E1-5.5 |
 | Tiles, stepper, tarjetas de sección, campos, toggle, resumen, donut, pills | **Custom-composed** con tokens del mockup (§3C) |
 | Íconos | `@heroicons/react` |
 | Primitivos disponibles | `siesa-ui-kit`: `Input`, `Textarea`, `Select`, `Switch`, `Button`, `Badge` |

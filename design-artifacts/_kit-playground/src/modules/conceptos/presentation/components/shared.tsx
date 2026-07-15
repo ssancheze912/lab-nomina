@@ -1,5 +1,5 @@
 import { useSyncExternalStore, type ReactNode, type CSSProperties } from 'react'
-import { subscribeConceptos, getConceptos, getStats } from '@/lib/mock/conceptos.mock'
+import { subscribeConceptos, getConceptos, getStats, getOverrides } from '@/lib/mock/conceptos.mock'
 import type { Naturaleza, Estado } from '../../domain/concepto.enums'
 
 /* ---- store hooks ---- */
@@ -8,6 +8,9 @@ export function useConceptos() {
 }
 export function useConceptoStats() {
   return useSyncExternalStore(subscribeConceptos, getStats, getStats)
+}
+export function useOverrides() {
+  return useSyncExternalStore(subscribeConceptos, getOverrides, getOverrides)
 }
 
 /* ---- pills / badges ---- */

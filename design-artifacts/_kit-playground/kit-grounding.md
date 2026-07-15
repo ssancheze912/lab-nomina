@@ -2,8 +2,14 @@
 
 **Estado:** ✅ VERIFICADO EN RUNTIME. Clonado `SiesaTeams/BaseFrontend`, `npm install`, `vite build` exit 0 (509 módulos), render por Chrome headless.
 
-- **Paquete real:** `siesa-ui-kit@^1.0.109` (fijado por el `package.json` de BaseFrontend). Stack: Vite 6 · React 19 · TS · Tailwind v4 · TanStack Router (file-based) · TanStack Query · sonner.
+- **Paquete real:** `siesa-ui-kit@^1.0.263` (subido desde el `1.0.109` que fija BaseFrontend, para exportar `PanelCompany` — ver abajo). Stack: Vite 6 · React 19 · TS · Tailwind v4 · TanStack Router (file-based) · TanStack Query · sonner.
 - **Estilos del kit:** `import 'siesa-ui-kit/styles.css'` (ya en `main.tsx`). Exports vía `dist/siesa-ui-kit.mjs`.
+
+## Componente de kit usado as-is: `PanelCompany` (FR28 · Story 1-5.07 · AC-E1-5.5)
+
+- **Verificado:** `PanelCompany` **no** existe en `1.0.109` (grep de `dist` vacío) pero **sí** en `1.0.263` (barrel `dist/index.d.ts:169`, runtime `dist/siesa-ui-kit.mjs`). Se subió el paquete y se importa `import { PanelCompany } from 'siesa-ui-kit'`. **Grounding manda** (§3B): la spec/épica lo marcaban catalog-only → confirmado y resuelto vía upgrade.
+- **Contrato real** (`PanelCompany.types.d.ts`): `{ companyName: string; companyId: string; fields: PanelCompanyField[]; className?: string }` con `PanelCompanyField = { label: string; value: string; icon: ReactNode; isDocument?: boolean }`. `icon` es **obligatorio** (ReactNode) → se pasan heroicons. Renderiza panel horizontal seccionado (compañía + NIT + campos), incluida su propia estética del kit.
+- **Uso:** encabeza la superficie por empresa (`EstadoPorEmpresaPage`, `#/conceptos/empresa`). Es el único componente de vista del kit usado tal cual; el resto sigue compuesto a medida por fidelidad al mockup (§3C).
 
 ## Exports reales relevantes (de `dist/index.d.ts`)
 

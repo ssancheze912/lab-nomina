@@ -1,4 +1,5 @@
 import type { Concepto, ConceptoStats } from '@/modules/conceptos/domain/concepto.types'
+import type { Estado } from '@/modules/conceptos/domain/concepto.enums'
 
 /** Filas "hero" visibles en la tabla del mockup (Siesa v5). El resto del catálogo
  *  (hasta 128) vive como contadores base para alimentar badge + donut sin listar 128 filas. */
@@ -84,3 +85,42 @@ function computeStats(): ConceptoStats {
 // Snapshot estable para useSyncExternalStore (recomputado sólo al mutar).
 let statsCache: ConceptoStats = computeStats()
 export function getStats(): ConceptoStats { return statsCache }
+
+/* ---- Vínculo por compañía (Epic 1-4 · overrides IsActive) ----
+ * Maestro Global con `concepts_overrides` (clave (concepts_id, company_id)).
+ * `IsActive` es el único campo overridable: NULL → hereda el global; true/false → override de la compañía.
+ * El prototipo modela UNA compañía en curso (contexto de Camila); la resolución real es backend. */
+export const COMPANIA_EN_CURSO = {
+  companyName: 'Comercializadora Andina S.A.S',
+  companyId: 'NIT 900.482.617-3',
+  centroOperacion: 'Bogotá — Sede Norte',
+  sucursal: 'Sucursal Norte 100',
+  documento: 'CO-2026-0417',
+}
+
+// Override por concepto para la compañía en curso. true/false = override; ausente = NULL (hereda base).
+// Semilla: activa una libranza inactiva a nivel global y desactiva un aporte activo → demuestra override-then-base.
+let overridesDb: Record<number, boolean> = { 8: true, 7: false }
+
+export function getOverrides(): Record<number, boolean> { return overridesDb }
+
+/** Estado resuelto para la compañía en curso: override si existe, si no el base global. */
+export function estadoResuelto(c: Concepto): Estado {
+  const ov = overridesDb[c.id]
+  if (ov === undefined) return c.estado
+  return ov ? 'Activo' : 'Inactivo'
+}
+export function tieneOverride(id: number): boolean { return overridesDb[id] !== undefined }
+
+export function setOverride(id: number, activo: boolean): void {
+  overridesDb = { ...overridesDb, [id]: activo }
+  emit()
+}
+/** Restablecer: elimina el override → el estado vuelve a heredar la definición global (NULL). */
+export function clearOverride(id: number): void {
+  if (overridesDb[id] === undefined) return
+  const next = { ...overridesDb }
+  delete next[id]
+  overridesDb = next
+  emit()
+}
