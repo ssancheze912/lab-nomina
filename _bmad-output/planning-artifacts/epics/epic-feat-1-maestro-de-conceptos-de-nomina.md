@@ -371,7 +371,7 @@ Deliver the guided authoring UI on the mandatory corporate stack (Vite + TanStac
 - [ ] **AC-E1-5.4:** A user can configure accounting accounts and accrual equivalences in a separate "Equivalencias Contables" panel, and the internal base-mode indicator is never shown in the form.
 - [ ] **AC-E1-5.5:** When a company-context user operates in a company scope, the per-company surface displays a company-context header (siesa-ui-kit `PanelCompany`) showing the current company (name, NIT, and context fields), making the active company unmistakable before any activation toggle.
 
-**FRs covered:** FR21, FR22, FR23, FR24, FR25, FR26
+**FRs covered:** FR21, FR22, FR23, FR24, FR25, FR26, FR28
 
 #### Story 1-5.01: MasterCrud list view with override indicator
 
@@ -471,11 +471,11 @@ So that I always know which company's activation I am changing and never confuse
 
 **Given** a user with `payroll.concepts.assign` operating in a company scope,
 **When** they open the concept list / per-company assign surface,
-**Then** a company-context header renders using the siesa-ui-kit **`PanelCompany`** component, showing the current company (`companyName`, `companyId`/NIT) and relevant context `fields` (`{ label, value, icon, isDocument? }`, e.g. centro de operación), split into its 5 sections. [FR22, PRD G2; UX §4.7]
+**Then** a company-context header renders using the siesa-ui-kit **`PanelCompany`** component, showing the current company (`companyName`, `companyId`/NIT) and relevant context `fields` (`{ label, value, icon, isDocument? }`, e.g. centro de operación), split into its 5 sections. [FR28, FR22, PRD G2; UX §4.7]
 **And** the panel is fed from the resolved company context (`MasterCrud` `activeByCompany`); the Global Payroll Administrator in "Global" scope does not require it.
 **And** the component is used **as-is** — no custom company banner is composed.
 
-**Technical notes:** `PanelCompany` (siesa-ui-kit), used as-is per UX §4.7 / Component Strategy §6.1. ⚠️ Not exported by the pinned `siesa-ui-kit@1.0.109` (catalog-documented only); the WDS/impl harness must verify or upgrade to a version that exports it before wiring — grounding wins. Supports FR22.
+**Technical notes:** `PanelCompany` (siesa-ui-kit), used as-is per UX §4.7 / Component Strategy §6.1. ⚠️ Not exported by the pinned `siesa-ui-kit@1.0.109` (catalog-documented only); the WDS/impl harness must verify or upgrade to a version that exports it before wiring — grounding wins. Supports FR28, FR22.
 
 ---
 

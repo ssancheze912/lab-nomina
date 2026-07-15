@@ -29,6 +29,7 @@
 - **FR25:** A user can configure accounting accounts and accrual equivalences through the separate "Equivalencias Contables" panel (`ConceptosPrincipal`).
 - **FR26:** FK fields are selected via `LookupField` fed by the auto-exposed `Search` endpoint; `attachment_id` is managed by the specialized attachments component.
 - **FR27:** The `payroll` service publishes `payroll.concept.created` / `payroll.concept.updated` events on create/update to keep `concepts_prj` synchronized in `payment-payroll`.
+- **FR28:** When a company-context user operates in a company scope, the concept list / per-company assign surface presents a company-context header via the siesa-ui-kit **`PanelCompany`** component (compañía en curso: `companyName`, `companyId`/NIT, context `fields`), so the active company is unmistakable before any activation toggle. Used as-is. (Supports FR22, Goal G2; ⚠️ not in `siesa-ui-kit@1.0.109` — verify/upgrade at kit warm-up)
 
 ### NonFunctional Requirements
 
@@ -88,6 +89,7 @@
 | FR25 | 1-5 | 1-5.05 |
 | FR26 | 1-5 | 1-5.04, 1-5.06 |
 | FR27 | 1-6 | 1-6.01 |
+| FR28 | 1-5 | 1-5.07 |
 | NFR1 | 1-1 | 1-1.02 |
 | NFR2 | 1-1, 1-4 | 1-1.01, 1-4.01 |
 | NFR3 | 1-1 | 1-1.01 |
