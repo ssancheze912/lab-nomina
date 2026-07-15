@@ -1,6 +1,7 @@
 node_modules/
 # Backup local del deliverable previo (no versionar)
 bk__da/
+bk__sa/
 # Copia suelta pre-existente fuera del alcance WDS (design_artifacts=design-artifacts/)
 apps/frontend/
 # Salidas de build del harness (el entregable es propuesta-app.html)
